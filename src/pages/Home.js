@@ -95,7 +95,7 @@ function Home() {
             </p>
           )}
           <p className="paper-authors"><strong>Quan Shi</strong>, Keshav Dhandhania, Karthik Narasimhan, Victor Barres</p>
-          <p className="paper-venue">Preprint 2026</p>
+          <p className="paper-venue">ICLR 2027</p>
           <div className="paper-links">
             <a href="https://arxiv.org/abs/2609.04611" target="_blank" rel="noopener noreferrer">Paper@ArXiv</a>
             <a href="https://sierra.ai/blog/hyper-t-bench-evaluating-agents-that-build-agents" target="_blank" rel="noopener noreferrer">Blog</a>
