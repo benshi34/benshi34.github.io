@@ -85,7 +85,6 @@ function Home() {
 
       <section className="selected-works">
         <h2>Selected Works</h2>
-        <p className="clickable-hint">you can just click on things, you know?</p>
         <div className="paper">
           <h3 className="paper-title clickable" onClick={() => togglePaper('hyper-tau')}>
             τ<sup>τ</sup>-Bench: An Environment for End-To-End, Realistic Agent Construction

@@ -1,0 +1,680 @@
+.post-art {
+  flex-shrink: 0;
+  width: 150px;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+
+.post-card:hover .post-art {
+  box-shadow: 0 3px 10px rgba(0, 102, 204, 0.12);
+}
+
+.post-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.post-art text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    sans-serif;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .post-art {
+    width: 96px;
+    margin-top: 0.2rem;
+  }
+}
+
+/* Shared bits */
+
+.pa-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pa-twinkle 2.4s ease-in-out infinite;
+}
+
+.pa-twinkle-mid {
+  animation-delay: -0.6s;
+}
+
+.pa-twinkle-late {
+  animation-delay: -1.2s;
+}
+
+@keyframes pa-twinkle {
+  0%,
+  100% {
+    transform: scale(0.45);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.pa-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pa-blink 4s infinite;
+}
+
+.pa-blink-slow {
+  animation-duration: 5.3s;
+  animation-delay: -2s;
+}
+
+@keyframes pa-blink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.1);
+  }
+}
+
+.pa-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pa-dot 1.2s ease-in-out infinite;
+}
+
+.pa-dot-2 {
+  animation-delay: 0.15s;
+}
+
+.pa-dot-3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes pa-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-1.5px);
+  }
+}
+
+.pa-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pa-beat 0.9s ease-in-out infinite;
+}
+
+@keyframes pa-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+
+/* Homecoming: data flies home, one item a second; the house bounces as each lands */
+
+.hc-house {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hc-bounce 1s ease-out infinite;
+}
+
+@keyframes hc-bounce {
+  0%,
+  38%,
+  100% {
+    transform: scale(1, 1);
+  }
+  46% {
+    transform: scale(1.05, 0.93);
+  }
+  56% {
+    transform: scale(0.98, 1.03);
+  }
+  66% {
+    transform: scale(1, 1);
+  }
+}
+
+.hc-window {
+  animation: hc-glow 1s ease-out infinite;
+}
+
+@keyframes hc-glow {
+  0%,
+  38%,
+  100% {
+    fill: #ffd66b;
+  }
+  46% {
+    fill: #fff4c2;
+  }
+}
+
+.hc-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: hc-heart 3s ease-out infinite;
+}
+
+.hc-heart-2 {
+  animation-delay: -1.5s;
+}
+
+@keyframes hc-heart {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(7px, -26px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.hc-item {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: hc-fly-photo 4s ease-in-out infinite;
+}
+
+.hc-chat {
+  animation-name: hc-fly-chat;
+  animation-delay: -1s;
+}
+
+.hc-note {
+  animation-name: hc-fly-note;
+  animation-delay: -2s;
+}
+
+.hc-pin {
+  animation-name: hc-fly-pin;
+  animation-delay: -3s;
+}
+
+@keyframes hc-fly-photo {
+  0% {
+    transform: translate(-58px, -60px) rotate(-12deg) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-40px, -58px) rotate(8deg) scale(1);
+  }
+  65% {
+    transform: translate(-16px, -36px) rotate(-6deg) scale(0.85);
+  }
+  85% {
+    transform: translate(0, 0) rotate(0deg) scale(0.25);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes hc-fly-chat {
+  0% {
+    transform: translate(56px, -60px) rotate(12deg) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(38px, -58px) rotate(-8deg) scale(1);
+  }
+  65% {
+    transform: translate(15px, -36px) rotate(6deg) scale(0.85);
+  }
+  85% {
+    transform: translate(0, 0) rotate(0deg) scale(0.25);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes hc-fly-note {
+  0% {
+    transform: translate(-62px, -26px) rotate(-16deg) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-44px, -42px) rotate(10deg) scale(1);
+  }
+  65% {
+    transform: translate(-18px, -30px) rotate(-8deg) scale(0.85);
+  }
+  85% {
+    transform: translate(0, 0) rotate(0deg) scale(0.25);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes hc-fly-pin {
+  0% {
+    transform: translate(62px, -26px) rotate(14deg) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(44px, -42px) rotate(-10deg) scale(1);
+  }
+  65% {
+    transform: translate(18px, -30px) rotate(8deg) scale(0.85);
+  }
+  85% {
+    transform: translate(0, 0) rotate(0deg) scale(0.25);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Impersona-Env: user model messages, assistant replies, the user model has a
+   thought about it, and the assistant earns a star */
+
+.imp-b1,
+.imp-b2,
+.imp-cloud {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: imp-b1 6s ease-out infinite;
+}
+
+.imp-b2 {
+  transform-origin: 0% 100%;
+  animation-name: imp-b2;
+}
+
+.imp-cloud {
+  transform-origin: 30% 100%;
+  animation-name: imp-cloud;
+}
+
+@keyframes imp-b1 {
+  0%,
+  2% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  8% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  11%,
+  90% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes imp-b2 {
+  0%,
+  18% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  24% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  27%,
+  90% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes imp-cloud {
+  0%,
+  34% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  43%,
+  90% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+.imp-cloud-fill {
+  animation: imp-cloud-fill 6s infinite;
+}
+
+@keyframes imp-cloud-fill {
+  0%,
+  46% {
+    fill: #ffffff;
+  }
+  52%,
+  100% {
+    fill: #ffe58a;
+  }
+}
+
+.imp-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: imp-star 6s ease-in-out infinite;
+}
+
+@keyframes imp-star {
+  0%,
+  50% {
+    transform: translate(0, 0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  55% {
+    transform: translate(0, -5px) rotate(0deg) scale(1.3);
+    opacity: 1;
+  }
+  63% {
+    transform: translate(-44px, -20px) rotate(-160deg) scale(1.1);
+    opacity: 1;
+  }
+  71% {
+    transform: translate(-96px, 10px) rotate(-320deg) scale(0.6);
+    opacity: 1;
+  }
+  73%,
+  100% {
+    transform: translate(-96px, 10px) rotate(-320deg) scale(0);
+    opacity: 0;
+  }
+}
+
+.imp-robot,
+.imp-user {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: imp-robot 6s ease-in-out infinite;
+}
+
+.imp-user {
+  animation-name: imp-user;
+}
+
+@keyframes imp-robot {
+  0%,
+  71%,
+  86%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+  79% {
+    transform: translateY(0) rotate(0deg);
+  }
+  82% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+}
+
+@keyframes imp-user {
+  0%,
+  12%,
+  34%,
+  46%,
+  100% {
+    transform: translateY(0);
+  }
+  5% {
+    transform: translateY(-4px);
+  }
+  9% {
+    transform: translateY(0);
+  }
+  38% {
+    transform: translateY(-2.5px);
+  }
+  42% {
+    transform: translateY(0);
+  }
+}
+
+.imp-pupils {
+  animation: imp-look 6s ease-in-out infinite;
+}
+
+@keyframes imp-look {
+  0%,
+  14%,
+  100% {
+    transform: translate(0, 0);
+  }
+  18%,
+  32% {
+    transform: translate(-1.2px, 0.3px);
+  }
+  36%,
+  50% {
+    transform: translate(0.4px, -1px);
+  }
+  56%,
+  72% {
+    transform: translate(-1.2px, -0.6px);
+  }
+  78% {
+    transform: translate(0, 0);
+  }
+}
+
+.imp-bulb {
+  animation: imp-bulb 6s infinite;
+}
+
+@keyframes imp-bulb {
+  0%,
+  70%,
+  92%,
+  100% {
+    fill: #c8ced8;
+  }
+  73%,
+  88% {
+    fill: #ffcc33;
+  }
+}
+
+.imp-plus {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: imp-plus 6s ease-out infinite;
+}
+
+@keyframes imp-plus {
+  0%,
+  72% {
+    transform: translateY(2px) scale(0.6);
+    opacity: 0;
+  }
+  76% {
+    transform: translateY(0) scale(1.1);
+    opacity: 1;
+  }
+  88% {
+    transform: translateY(-5px) scale(1);
+    opacity: 1;
+  }
+  94%,
+  100% {
+    transform: translateY(-8px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* PhD applications: the cap gets tossed while an application sails past */
+
+.phd-cap {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: phd-toss 3.2s ease-in-out infinite;
+}
+
+@keyframes phd-toss {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  10% {
+    transform: translateY(1px) rotate(0deg) scale(1.05, 0.92);
+  }
+  32% {
+    transform: translateY(-26px) rotate(-14deg) scale(1, 1);
+  }
+  46% {
+    transform: translateY(-30px) rotate(10deg) scale(1, 1);
+  }
+  66% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  72% {
+    transform: translateY(1px) rotate(0deg) scale(1.04, 0.94);
+  }
+  80% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+}
+
+.phd-books {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: phd-books 3.2s ease-in-out infinite;
+}
+
+@keyframes phd-books {
+  0%,
+  8%,
+  18%,
+  64%,
+  76%,
+  100% {
+    transform: scaleY(1);
+  }
+  11% {
+    transform: scaleY(0.96);
+  }
+  69% {
+    transform: scaleY(0.95);
+  }
+}
+
+.phd-tassel {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: phd-tassel 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes phd-tassel {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+.phd-plane {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate(112px, 20px) rotate(-10deg);
+  animation: phd-plane 5s linear infinite;
+}
+
+@keyframes phd-plane {
+  0% {
+    transform: translate(-14px, 26px) rotate(-8deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate(36px, 15px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(76px, 20px) rotate(10deg);
+  }
+  75% {
+    transform: translate(116px, 11px) rotate(-12deg);
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(164px, 8px) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-art svg * {
+    animation: none !important;
+  }
+}

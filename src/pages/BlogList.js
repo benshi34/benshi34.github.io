@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import PostArt from '../components/PostArt';
 import Tabs from '../components/Tabs';
 import posts from '../data/posts';
 
@@ -14,13 +15,14 @@ function BlogList() {
         <div className="post-list">
           {posts.map((post) => (
             <Link key={post.slug} to={`/blog/${post.slug}`} className="post-card">
-              <div className="post-card-header">
+              <div className="post-card-body">
                 <h3 className="post-card-title">{post.title}</h3>
                 <span className="post-card-date">{post.date}</span>
+                {post.description && (
+                  <p className="post-card-description">{post.description}</p>
+                )}
               </div>
-              {post.description && (
-                <p className="post-card-description">{post.description}</p>
-              )}
+              <PostArt slug={post.slug} />
             </Link>
           ))}
         </div>
