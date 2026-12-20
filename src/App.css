@@ -1682,6 +1682,155 @@ h2 {
   color: #666666;
 }
 
+/* ---- segmented nav (SlideDeck nav="segmented": the Temporal User Models demos) ---- */
+
+/* Its own container, so the segments drop their labels when the deck itself is narrow. */
+.tum-deck {
+  container: tumdeck / inline-size;
+}
+
+.pw-head-seg {
+  padding: 14px 16px 2px 16px;
+}
+
+/* As iOS's segmented control: a gray track, one white thumb that slides under the segment picked. */
+.pw-seg {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: #f1f1f3;
+}
+
+.pw-seg-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), width 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.pw-seg-btn {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6e6e73;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, transform 0.15s ease;
+}
+
+.pw-seg-btn svg {
+  flex: none;
+}
+
+.pw-seg-btn[aria-selected='true'] {
+  color: #1d1d1f;
+}
+
+.pw-seg-btn:active {
+  transform: scale(0.96);
+}
+
+.pw-seg-btn:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: -2px;
+}
+
+.pw-seg-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .pw-seg-btn[aria-selected='false']:hover {
+    color: #1d1d1f;
+  }
+}
+
+/* A slide comes in from the side it sits on, settling like a sheet. */
+.pw-slide-fwd {
+  animation: pw-seg-fwd 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.pw-slide-back {
+  animation: pw-seg-back 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes pw-seg-fwd {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pw-seg-back {
+  from { opacity: 0; transform: translateX(-32px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* No footer under these slides, so the slide keeps its own space at the bottom. */
+.pw-head-seg + .pw-slide {
+  padding-bottom: 22px;
+}
+
+/* Narrow (a phone): words, no icons, and each segment as wide as its word, as iOS does when labels
+   differ in length. */
+@container tumdeck (max-width: 460px) {
+  .pw-seg-btn {
+    flex: 1 1 auto;
+    height: 32px;
+    padding: 0 5px;
+    font-size: 0.75rem;
+  }
+
+  .pw-seg-btn svg {
+    display: none;
+  }
+
+  .pw-head-seg {
+    padding: 12px 12px 2px 12px;
+  }
+}
+
+/* Narrower than any phone: icons only; the slide's title, just below, names the one picked. */
+@container tumdeck (max-width: 270px) {
+  .pw-seg-btn {
+    flex: 1 1 0;
+  }
+
+  .pw-seg-btn svg {
+    display: block;
+  }
+
+  .pw-seg-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-seg-thumb,
+  .pw-seg-btn {
+    transition: none;
+  }
+}
+
 .pw-annotate {
   justify-content: center;
   gap: 8px;
@@ -1895,6 +2044,118 @@ h2 {
   border-top: 1px solid #eaeaea;
   font-size: 0.95rem;
   animation: pw-fade 0.2s ease-out;
+}
+
+/* Inline aside button at the end of a paragraph (components/Aside.js). It opens
+   my side thoughts in a box under the paragraph; same look as .post-aside. */
+.aside-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+  top: -0.12em;
+  margin: 0 0 0 0.1rem;
+  padding: 0.12rem 0.45rem 0.12rem 0.5rem;
+  border: 1px solid #e3e5ea;
+  border-radius: 999px;
+  background-color: #f3f4f6;
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6f76;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* a bigger tap target than the small pill */
+.aside-btn::before {
+  content: '';
+  position: absolute;
+  inset: -8px -6px;
+}
+
+.aside-btn:hover {
+  border-color: #d5d8de;
+  background-color: #e9ebef;
+  color: #333333;
+}
+
+.aside-btn:focus-visible {
+  outline: 2px solid #99c2ff;
+  outline-offset: 2px;
+}
+
+.aside-btn.is-open {
+  border-color: #cfd3da;
+  background-color: #e6e8ec;
+  color: #333333;
+}
+
+.aside-btn-icon {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  transition: transform 0.2s ease;
+}
+
+.aside-btn-icon::before,
+.aside-btn-icon::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 7px;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: currentColor;
+}
+
+.aside-btn-icon::after {
+  transform: rotate(90deg);
+}
+
+.aside-btn.is-open .aside-btn-icon {
+  transform: rotate(45deg);
+}
+
+.post-body .aside-pop {
+  margin: -0.3rem 0 1.5rem 0;
+  padding: 0.85rem 1.15rem 0.1rem 1.15rem;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background-color: #fafafa;
+  font-size: 0.95rem;
+  animation: pw-fade 0.2s ease-out;
+}
+
+.post-body .aside-pop[hidden] {
+  display: none;
+}
+
+.aside-pop-title {
+  margin-bottom: 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777777;
+}
+
+.post-body .aside-pop p {
+  margin-bottom: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aside-btn,
+  .aside-btn-icon,
+  .post-body .aside-pop {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* A sub-heading inside a section — deliberately well below h2 in size and
@@ -3490,4 +3751,5173 @@ h2 {
 .axw-photos-cap .axw-icon {
   width: 21px;
   height: 21px;
+}
+
+/* ---- Temporal User Models: demo slides ---- */
+
+/* Homecoming's Text Yourself page (renderer/yourself.tsx and styles.css), in the app's light theme and sizes. */
+.tyw {
+  --label: rgba(0, 0, 0, 0.85);
+  --secondary: rgba(0, 0, 0, 0.5);
+  --tertiary: rgba(0, 0, 0, 0.26);
+  --separator: rgba(0, 0, 0, 0.1);
+  --fill: rgba(0, 0, 0, 0.05);
+  --fill-strong: rgba(0, 0, 0, 0.09);
+  --content: #ffffff;
+  --control-border: rgba(0, 0, 0, 0.13);
+  --accent: #007aff;
+  --blue: #007aff;
+  --orange: #ff9500;
+  --purple: #af52de;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--content);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.38 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--label);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  cursor: default;
+}
+
+.tyw,
+.tyw * {
+  box-sizing: border-box;
+}
+
+.tyw svg {
+  flex: none;
+}
+
+/* A you's photo, cropped round the face: filling its circle wherever it's drawn. */
+.tyw-face img,
+.tyw-avatar img,
+.tyw-who-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* On the slider, the yous not replying are a little faded, as in the app. */
+.tyw-face img {
+  opacity: calc(0.72 + 0.28 * var(--s));
+  filter: saturate(calc(0.5 + 0.5 * var(--s)));
+}
+
+/* Toolbar: the one texted as, then the you who replies; who writes the replies at the right. */
+.tyw-toolbar {
+  flex: none;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 16px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.tyw-who {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tyw-who-face {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+  background: var(--fill-strong);
+  box-shadow: 0 0 0 0.5px var(--control-border);
+}
+
+.tyw-who-face .tyw-mark::after {
+  font-size: 9px;
+  letter-spacing: -0.2px;
+}
+
+.tyw-who-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+.tyw-abbr {
+  display: none;
+}
+
+.tyw-who-arrow {
+  margin: 0 1px;
+  color: var(--tertiary);
+}
+
+.tyw-who-you {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+/* The demo's play / replay / skip, at the toolbar's right. */
+.tyw-replay {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 0.5px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--content);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tyw-replay:hover {
+  background: var(--fill);
+  color: var(--label);
+}
+
+.tyw-spacer {
+  flex: 1;
+}
+
+.tyw-provider {
+  flex: none;
+  height: 26px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tyw-provider svg,
+.tyw-sub {
+  color: var(--secondary);
+}
+
+.tyw-sub {
+  font-weight: 400;
+}
+
+/* The slider of yous: which one replies. */
+.tyw-you {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px 9px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.tyw-you-wrap {
+  display: grid;
+  grid-template-columns: minmax(56px, 1fr) minmax(0, max-content) minmax(56px, 1fr);
+  width: 100%;
+}
+
+.tyw-you-lead {
+  grid-column: 1;
+  justify-self: end;
+  align-self: start;
+  margin-top: 30px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+/* The slider's scrolling row, with the arrows that point to a chat scrolled out of view. */
+.tyw-you-pane {
+  grid-column: 2;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tyw-you-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 10px;
+}
+
+.tyw-you-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tyw-you-scroll.scrolled {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px);
+  mask-image: linear-gradient(to right, transparent, #000 44px);
+}
+
+.tyw-you-track {
+  position: relative;
+  width: max-content;
+  height: 88px;
+}
+
+.tyw-you-line {
+  position: absolute;
+  left: 31px;
+  right: 31px;
+  top: 37px;
+  height: 1px;
+  background: var(--separator);
+}
+
+.tyw-you-row {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+.tyw-stop {
+  --s: 0;
+  position: relative;
+  flex: none;
+  width: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tyw-stop.on {
+  --s: 1;
+}
+
+button.tyw-stop {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button.tyw-stop:focus-visible {
+  outline: none;
+}
+
+button.tyw-stop:focus-visible .tyw-face {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.tyw-stop:not(.on):hover .tyw-face img {
+  opacity: 1;
+}
+
+/* A face you can open grows a little under the pointer, as a Dock icon does. */
+@media (hover: hover) {
+  button.tyw-stop:not(.on):hover {
+    --s: 0.18;
+  }
+}
+
+/* A face with a chat of its own: a blue dot at its top right, as for unread messages. It rides the face's edge as the
+   face grows (radius 18px + 12px * --s, at 45 degrees from its centre at 31px, 37px). */
+.tyw-dot {
+  position: absolute;
+  left: calc(31px + (18px + 12px * var(--s)) * 0.7071 - 5px);
+  top: calc(37px - (18px + 12px * var(--s)) * 0.7071 - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--content);
+  pointer-events: none;
+  transition: left 0.35s var(--ease), top 0.35s var(--ease);
+}
+
+/* At the row's edge, pointing to a dotted face scrolled out of view: it opens that chat. */
+.tyw-edge {
+  position: absolute;
+  top: 25px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--content);
+  color: var(--secondary);
+  box-shadow: 0 0 0 0.5px var(--control-border), 0 1px 4px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  animation: tyw-edge-in 0.25s var(--ease);
+}
+
+.tyw-edge.left {
+  left: 2px;
+}
+
+/* Just past the row, in the empty column at its right, so it covers no face. (The left one sits over the row's fade:
+   the column there holds "Replying".) */
+.tyw-edge.right {
+  right: -30px;
+}
+
+.tyw-edge::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--content);
+}
+
+.tyw-edge:hover {
+  color: var(--label);
+}
+
+.tyw-edge:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes tyw-edge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tyw-edge {
+    animation: none;
+  }
+
+  .tyw-dot {
+    transition: none;
+  }
+}
+
+.tyw-face {
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  margin-top: 7px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+  background: linear-gradient(var(--fill-strong), var(--fill-strong)), var(--content);
+  transform: scale(calc(0.6 + 0.4 * var(--s)));
+  box-shadow: 0 0 0 0.5px var(--control-border), 0 calc(7px * var(--s)) calc(20px * var(--s)) rgba(0, 0, 0, calc(0.2 * var(--s)));
+}
+
+.tyw-stop.on .tyw-face {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+  color: var(--label);
+}
+
+.tyw-mark::after {
+  content: attr(data-mark);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tyw-face,
+.tyw-year {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.tyw-year {
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+  transform: translateY(calc(-10px * (1 - var(--s))));
+}
+
+.tyw-stop.on .tyw-year {
+  color: var(--label);
+}
+
+.tyw-you-label {
+  margin-top: 1px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+
+/* The thread: its own scroll, so the newest text stays in view. */
+.tyw-scroll {
+  height: 430px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tyw-thread {
+  max-width: 744px;
+  margin: 0 auto;
+  padding: 14px 48px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tyw-day {
+  align-self: center;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.tyw-turn {
+  display: flex;
+  flex-direction: column;
+}
+
+.tyw-bubble {
+  position: relative;
+  align-self: flex-start;
+  max-width: min(74%, 520px);
+  margin: 1px 0;
+  padding: 6px 12px;
+  border-radius: 17px;
+  background: var(--fill-strong);
+  font-size: 13.5px;
+  line-height: 1.38;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: tyw-in 0.25s var(--ease);
+}
+
+.tyw-bubble.them {
+  align-self: flex-end;
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.tyw-bubble.tail {
+  margin-bottom: 7px;
+  border-bottom-left-radius: 5px;
+}
+
+.tyw-bubble.them.tail {
+  border-bottom-left-radius: 17px;
+  border-bottom-right-radius: 5px;
+}
+
+@keyframes tyw-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.tyw-made {
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+}
+
+.tyw-avatar {
+  position: absolute;
+  left: -31px;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+  background: var(--fill-strong);
+  box-shadow: 0 0 0 0.5px var(--control-border);
+}
+
+.tyw-avatar.theirs {
+  left: auto;
+  right: -31px;
+}
+
+.tyw-avatar .tyw-mark::after {
+  font-size: 9.5px;
+  letter-spacing: -0.2px;
+}
+
+/* Under a window whose faces switch chats: how to. */
+.tyw-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font: 12px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: #8a8a8a;
+}
+
+/* The questions to ask: each played from the first you. */
+.tyw-asks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tyw-ask {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 999px;
+  background-color: #ffffff;
+  font: inherit;
+  font-size: 0.8rem;
+  color: #555555;
+  cursor: pointer;
+}
+
+.tyw-ask:hover {
+  border-color: #cfcfcf;
+  color: #333333;
+}
+
+.tyw-ask[aria-pressed='true'] {
+  border-color: #c8c8c8;
+  background-color: #f1f1f1;
+  color: #222222;
+}
+
+/* ---- the Future demo (FutureDemo.js): forecasts, checked a year on ---- */
+
+/* Each verdict's colors: an ink for the mark and words, and a tint behind them. Always with a mark and words. */
+:is(.fut-badge, .fut-pill).right {
+  --v-ink: #1f8a3b;
+  --v-tint: #e7f6eb;
+}
+
+:is(.fut-badge, .fut-pill).partly {
+  --v-ink: #a35a00;
+  --v-tint: #fff2de;
+}
+
+:is(.fut-badge, .fut-pill).missed {
+  --v-ink: #c4314b;
+  --v-tint: #fdeaed;
+}
+
+:is(.fut-badge, .fut-pill):is(.unclear, .open) {
+  --v-ink: rgba(0, 0, 0, 0.55);
+  --v-tint: #f0f0f2;
+}
+
+/* A face's verdict on the question picked, where a dot would be: the row reads as a track record. It rides the face's
+   edge as the face grows, as the dot does. */
+.fut-badge {
+  position: absolute;
+  left: calc(31px + (18px + 12px * var(--s)) * 0.7071 - 8px);
+  top: calc(37px - (18px + 12px * var(--s)) * 0.7071 - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--v-ink);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px var(--content);
+  pointer-events: none;
+  transition: left 0.35s var(--ease), top 0.35s var(--ease);
+}
+
+.fut-badge.open {
+  background: var(--content);
+  color: var(--secondary);
+  box-shadow: 0 0 0 2px var(--content), inset 0 0 0 1.5px var(--tertiary);
+}
+
+.fut-open-name {
+  color: var(--secondary);
+}
+
+/* "Predicting" is a pixel wider than the column "Replying" fits in. */
+.fut-demo .tyw-you-lead {
+  letter-spacing: -0.25px;
+}
+
+/* "A year later": a second day line, with room above it. */
+.tyw-day.fut-later {
+  margin-top: 18px;
+}
+
+.fut-verdict,
+.fut-unknown {
+  align-self: center;
+  margin: 16px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: min(90%, 460px);
+  text-align: center;
+  animation: fut-pop 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.fut-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px 4px 9px;
+  border-radius: 999px;
+  background: var(--v-tint);
+  color: var(--v-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.fut-pill.open {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--tertiary);
+  border: 0;
+}
+
+.fut-why {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--secondary);
+}
+
+@keyframes fut-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fut-badge {
+    transition: none;
+  }
+
+  .fut-verdict,
+  .fut-unknown {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .tyw-provider {
+    display: none;
+  }
+
+  /* Who replies is named under the slider, just below: here, their face is enough. */
+  .tyw-who-you {
+    display: none;
+  }
+
+  .tyw-toolbar {
+    padding: 0 12px;
+  }
+
+  .tyw-who-name {
+    font-size: 14px;
+  }
+
+  .tyw-long {
+    display: none;
+  }
+
+  .tyw-abbr {
+    display: inline;
+  }
+
+  /* Just its icon. */
+  .tyw-replay {
+    width: 26px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .tyw-replay span {
+    display: none;
+  }
+
+  .tyw-scroll {
+    height: 380px;
+  }
+
+  .tyw-thread {
+    padding: 12px 36px 8px;
+  }
+
+  .tyw-bubble {
+    max-width: 82%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tyw-bubble {
+    animation: none;
+  }
+
+  .tyw-face,
+  .tyw-year {
+    transition: none;
+  }
+}
+
+/* Temporal User Models: how much you change every six months (components/ChangeOverTime.js). One series, one hue:
+   the line in blue over a 10% wash for its spread. It draws in, then zooms to each peak and low; the card under it
+   lines its two answers up under the two yous, the phrases that changed marked amber, those that stayed blue. */
+.chg {
+  --chg-text: #191919;
+  --chg-muted: #666666;
+  --chg-blue: #257de0;
+  --chg-axis: #d4d4d4;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--chg-text);
+  overflow: hidden;
+}
+
+.chg *,
+.chg *::before,
+.chg *::after {
+  box-sizing: border-box;
+}
+
+.chg-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px 0;
+}
+
+.chg-hero {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.chg-big {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.chg-of {
+  color: var(--chg-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chg-sub {
+  color: var(--chg-muted);
+  font-size: 12.5px;
+  line-height: 1.38;
+}
+
+.chg-label {
+  padding: 14px 18px 0;
+  color: var(--chg-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chg-plot {
+  position: relative;
+  margin-top: 2px;
+  touch-action: pan-y;
+}
+
+.chg-plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.chg-axis {
+  stroke: var(--chg-axis);
+  stroke-width: 1;
+}
+
+.chg-grid {
+  stroke: #ededed;
+  stroke-width: 1;
+}
+
+.chg-tick {
+  fill: var(--chg-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chg-band {
+  fill: var(--chg-blue);
+  fill-opacity: 0.1;
+  opacity: 0;
+  transition: opacity 0.6s ease 1.1s;
+}
+
+.chg-line {
+  fill: none;
+  stroke: var(--chg-blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.chg.drawn .chg-band {
+  opacity: 1;
+}
+
+.chg-avg {
+  stroke: #9a9a9a;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.chg-avg-label {
+  fill: var(--chg-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chg.drawn .chg-line {
+  stroke-dashoffset: 0;
+}
+
+.chg-pt {
+  opacity: 0;
+  transition: opacity 0.3s ease 1.3s;
+}
+
+.chg.drawn .chg-pt {
+  opacity: 1;
+}
+
+.chg-pt-dot {
+  fill: var(--chg-blue);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.chg-pt:not(.stop) .chg-pt-dot {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.chg-pt.hover .chg-pt-dot {
+  opacity: 1;
+}
+
+.chg-pt-halo {
+  fill: var(--chg-blue);
+  fill-opacity: 0.16;
+}
+
+.chg-window line {
+  stroke: #c4c4c4;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.chg-window.in line {
+  opacity: 1;
+}
+
+.chg-hit {
+  fill: transparent;
+  outline: none;
+}
+
+.chg-hit.stop {
+  cursor: pointer;
+}
+
+.chg-hit:focus-visible {
+  stroke: var(--chg-blue);
+  stroke-width: 1.5;
+}
+
+.chg-val {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  transform: translate(-50%, -100%);
+  color: var(--chg-text);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chg-val.below {
+  transform: translate(-50%, 0);
+}
+
+.chg-val.big {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.chg-val-when {
+  color: var(--chg-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chg-stop {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.chg-stop.show {
+  opacity: 1;
+}
+
+.chg-face {
+  flex: none;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eeeeee;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 2.5px rgba(0, 0, 0, 0.1);
+  transition: width 0.35s ease, height 0.35s ease;
+}
+
+.chg.narrow .chg-face {
+  width: 20px;
+  height: 20px;
+}
+
+.chg .chg-stop.end .chg-face {
+  width: 34px;
+  height: 34px;
+}
+
+.chg-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chg-year {
+  margin-top: 5px;
+  color: var(--chg-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chg-stop.end .chg-year {
+  color: var(--chg-text);
+  font-size: 11.5px;
+}
+
+.chg-detail {
+  padding: 12px 16px 16px;
+  border-top: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+.chg-card {
+  --hl: rgba(255, 190, 0, 0.34);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.chg-card.low {
+  --hl: rgba(37, 125, 224, 0.17);
+}
+
+.chg-card.in {
+  opacity: 1;
+  transform: none;
+}
+
+.chg-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chg-kind {
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chg-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.chg-nav button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f1f2;
+  color: var(--chg-text);
+  cursor: pointer;
+}
+
+.chg-nav button:hover:not(:disabled) {
+  background: #e6e6e8;
+}
+
+.chg-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.chg-nav svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chg-q {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.chg-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.chg-ans {
+  min-width: 0;
+}
+
+.chg-bubble {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 11px 7px;
+  border-radius: 16px;
+  background: #e9e9eb;
+  font-size: 13px;
+  line-height: 1.36;
+  overflow-wrap: break-word;
+}
+
+.chg-bubble + .chg-bubble {
+  margin-top: 3px;
+}
+
+.chg.narrow .chg-pair {
+  gap: 8px;
+}
+
+.chg.narrow .chg-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.chg.narrow .chg-nav {
+  gap: 4px;
+}
+
+.chg.narrow .chg-nav button {
+  width: 26px;
+  height: 26px;
+}
+
+.chg.narrow .chg-bubble {
+  padding: 5px 9px 6px;
+  font-size: 12px;
+}
+
+.chg-card mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: linear-gradient(var(--hl), var(--hl)) 0 0 / 0% 100% no-repeat;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.7s ease 0.45s;
+}
+
+.chg-card.in mark {
+  background-size: 100% 100%;
+}
+
+.chg-timer {
+  height: 2px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: #ededed;
+}
+
+.chg-timer i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #bdbdbd;
+  transform-origin: left;
+  animation: chg-timer linear forwards;
+}
+
+@keyframes chg-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.chg-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.chg-hint-label {
+  margin-right: 2px;
+  color: var(--chg-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px 0 8px;
+  border: 1px solid #e2e2e2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--chg-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chg-chip:hover {
+  background: #f6f6f7;
+}
+
+.chg-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 190, 0, 0.8);
+}
+
+.chg-chip.low .chg-chip-dot {
+  background: rgba(37, 125, 224, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chg-line,
+  .chg-band,
+  .chg-pt,
+  .chg-face,
+  .chg-card,
+  .chg-card mark {
+    transition: none;
+  }
+}
+
+.post-body .tum-formulation p {
+  margin: 0 0 0.7rem;
+}
+
+.post-body .tum-formulation ul {
+  margin: -0.4rem 0 0.7rem;
+}
+
+.post-body .tum-formulation li {
+  margin-bottom: 0.25rem;
+}
+
+.tum-draft-note {
+  background-color: #fff3cf;
+  color: #6b501b;
+}
+
+/* The outlines use 100 units per em and a baseline 30 units above the bottom. */
+.tum-math {
+  position: relative;
+  display: inline-block;
+  font-size: 1.1em;
+  line-height: 0;
+  vertical-align: -0.3em;
+}
+
+.tum-math svg {
+  display: block;
+}
+
+.tum-formulation strong {
+  white-space: nowrap;
+}
+
+.tum-formulation strong .tum-math {
+  font-size: 1.07em;
+}
+
+/* Proxy tasks figure (Temporal User Models) */
+.pt {
+  --pt-text: #191919;
+  --pt-muted: #666666;
+  --pt-faint: #9a9a9a;
+  --pt-line: #ececec;
+  --pt-blue: #257de0;
+  --pt-bubble: #007aff;
+  container-type: inline-size;
+  margin: 1.8rem 0;
+  padding: 14px clamp(12px, 3vw, 18px) 14px;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--pt-text);
+  text-align: left;
+}
+
+.pt *,
+.pt *::before,
+.pt *::after {
+  box-sizing: border-box;
+}
+
+.pt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pt-tabs button {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid #e2e2e2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--pt-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pt-tabs button:hover {
+  border-color: #cfcfcf;
+  color: var(--pt-text);
+}
+
+.pt-tabs button[aria-pressed='true'] {
+  border-color: var(--pt-text);
+  background: var(--pt-text);
+  color: #ffffff;
+}
+
+.pt-tabs button:focus-visible {
+  outline: 2px solid var(--pt-blue);
+  outline-offset: 2px;
+}
+
+@container (max-width: 360px) {
+  .pt-tabs {
+    gap: 4px;
+  }
+
+  .pt-tabs button {
+    padding: 0 7px;
+    font-size: 11.5px;
+  }
+}
+
+/* All four panels share one cell; the stage takes the active one's height. */
+.pt-stage {
+  display: grid;
+  margin-top: 12px;
+  overflow: hidden;
+  transition: height 0.45s ease;
+}
+
+.pt-panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  min-width: 0;
+  visibility: hidden;
+}
+
+.pt-panel.active {
+  visibility: visible;
+}
+
+/* What the task is, where it came from and how it's graded, as on the slides. */
+.pt-about {
+  margin: 0 0 14px;
+  padding: 0 2px 12px;
+  border-bottom: 1px solid var(--pt-line);
+}
+
+.pt-about p {
+  max-width: 68ch;
+  margin: 0;
+  color: #3d3d3d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pt-about b {
+  color: var(--pt-text);
+  font-weight: 600;
+}
+
+.pt-grades {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.pt-grades span {
+  margin-right: 2px;
+  color: var(--pt-muted);
+  font-size: 11.5px;
+}
+
+.pt-about a,
+.pt-source a,
+.pt-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #bdbdbd;
+  text-underline-offset: 2px;
+}
+
+.pt-about a:hover,
+.pt-source a:hover,
+.pt-note a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Under a question someone else wrote: whose it is. */
+.pt-source {
+  margin: 6px 0 0 2px;
+  color: var(--pt-faint);
+  font-size: 11px;
+}
+
+/* Words in a description that open a note, and the note itself. */
+.pt {
+  position: relative;
+}
+
+.pt-note-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--pt-blue);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pt-note-link:hover,
+.pt-note-link[aria-expanded='true'] {
+  color: var(--pt-blue);
+  text-decoration-style: solid;
+}
+
+.pt-note-link:focus-visible {
+  outline: 2px solid var(--pt-blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.pt-note {
+  position: absolute;
+  z-index: 20;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 14px 36px rgba(0, 0, 0, 0.16);
+  color: #3d3d3d;
+  font-size: 12.5px;
+  line-height: 1.45;
+  animation: pt-note-in 0.16s ease-out;
+}
+
+.pt-note:focus {
+  outline: none;
+}
+
+/* Long notes scroll inside the card, so it stays near its link and the close button stays put. */
+.pt-note-body {
+  max-height: min(72vh, 600px);
+  overflow-y: auto;
+  padding: 14px 16px 12px;
+  border-radius: inherit;
+  overscroll-behavior: contain;
+}
+
+@keyframes pt-note-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.pt-note-close {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--pt-muted);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pt-note-close:hover {
+  background: #f2f2f2;
+  color: var(--pt-text);
+}
+
+.pt-note-title {
+  margin: 0 24px 4px 0;
+  color: var(--pt-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pt-note p {
+  margin: 0 0 8px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.pt-note-rule {
+  margin: 10px 0 4px;
+  color: var(--pt-text);
+  font-weight: 600;
+}
+
+.pt-note ol,
+.pt-note ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.pt-note li {
+  margin: 0 0 5px;
+}
+
+.pt-note-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 4px 0 2px;
+}
+
+.pt-note-chips code {
+  padding: 1px 7px;
+  border-radius: 9px;
+  font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Their side in the grey of their bubbles, mine in the blue of mine. */
+.pt-note-chips.asked code {
+  background: #ececee;
+  color: #2b2b2b;
+}
+
+.pt-note-chips.called code {
+  background: #e3efff;
+  color: #0b4fa8;
+}
+
+.pt-note-themes {
+  columns: 2 260px;
+  column-gap: 22px;
+}
+
+.pt-note-theme {
+  break-inside: avoid;
+  padding-bottom: 2px;
+}
+
+.pt-note-theme .pt-note-rule {
+  margin-top: 8px;
+}
+
+.pt-note ul.pt-note-prompts {
+  padding-left: 0;
+  list-style: none;
+}
+
+.pt-note-prompts li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  margin-bottom: 4px;
+}
+
+.pt-note-n {
+  color: var(--pt-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+
+.pt-note-count {
+  margin-left: 4px;
+  color: var(--pt-faint);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-note ul.pt-note-qlist {
+  padding-left: 0;
+  list-style: none;
+}
+
+.pt-note-qlist li {
+  margin-bottom: 5px;
+}
+
+.pt-note-from {
+  margin-left: 2px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  color: var(--pt-faint);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.pt-note-chips.opts code {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #e2e2e2;
+  color: #444444;
+}
+
+/* Example decisions: the curator's note, then what I sent as my own blue texts. */
+.pt-note-calls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.pt-note-call {
+  padding: 10px 11px 9px;
+  border-radius: 9px;
+  background: #f6f6f7;
+}
+
+.pt-note-call-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  color: var(--pt-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-note-kind {
+  padding: 0 7px;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #e4e4e4;
+  color: var(--pt-text);
+  font-weight: 500;
+}
+
+.pt-note .pt-note-sit {
+  margin: 0 0 7px;
+  color: var(--pt-muted);
+  font-size: 12px;
+}
+
+.pt-note-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.pt-note-sent span {
+  max-width: 92%;
+  padding: 4px 9px;
+  border-radius: 14px;
+  background: var(--pt-bubble);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.pt-note-values {
+  margin-top: 6px;
+  color: var(--pt-faint);
+  font-size: 11px;
+}
+
+.pt-note .pt-note-foot {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--pt-line);
+  color: var(--pt-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-note {
+    animation: none;
+  }
+}
+
+.pt-grades i {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #444444;
+  font-size: 11.5px;
+  font-style: normal;
+}
+
+.pt-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@container (min-width: 600px) {
+  .pt-cols {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.76fr) minmax(0, 0.72fr);
+    gap: 18px;
+  }
+}
+
+.pt-label {
+  margin: 0 0 6px 2px;
+  color: var(--pt-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pt-mid .pt-label {
+  text-align: center;
+}
+
+.pt-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--pt-line);
+  border-radius: 12px;
+}
+
+.pt-bubble {
+  max-width: 94%;
+  padding: 6px 11px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.pt-bubble.on {
+  opacity: 1;
+  transform: none;
+}
+
+.pt-bubble.them {
+  align-self: flex-start;
+  background: rgba(0, 0, 0, 0.08);
+  border-bottom-left-radius: 5px;
+}
+
+.pt-bubble.me,
+.pt-answer {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+}
+
+.pt-bubble.me,
+.pt-answer.sent {
+  background: var(--pt-bubble);
+  color: #ffffff;
+}
+
+.pt-answer.pred {
+  background: #eaf2fd;
+  color: #0b4f9c;
+  box-shadow: inset 0 0 0 1px #c6dcf6;
+}
+
+.pt-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Messages in a chat column; a simulated chat interleaves both sides. */
+.pt-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pt-msg.me {
+  align-items: flex-end;
+}
+
+.pt-msg-body {
+  position: relative;
+  display: flex;
+  max-width: 94%;
+}
+
+.pt-msg .pt-bubble {
+  max-width: 100%;
+}
+
+.pt-bubble.me.pred {
+  background: #eaf2fd;
+  color: #0b4f9c;
+  box-shadow: inset 0 0 0 1px #c6dcf6;
+}
+
+.pt-who {
+  margin: 2px 6px 3px;
+  color: var(--pt-faint);
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.pt-who.on {
+  opacity: 1;
+}
+
+.pt-lookup {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+  padding: 1px 9px;
+  border: 1px dashed #bcd2ee;
+  border-radius: 999px;
+  background: #f5f8fd;
+  color: var(--pt-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.pt-lookup.on {
+  opacity: 1;
+}
+
+.pt-lookup svg {
+  flex: none;
+  color: var(--pt-blue);
+}
+
+.pt-lookup img {
+  width: 11px;
+  height: 11px;
+  margin: 0;
+  border-radius: 3px;
+  animation: pt-pop-in 0.3s ease both;
+}
+
+@keyframes pt-pop-in {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: none; }
+}
+
+.pt-dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border-bottom-right-radius: 5px;
+  background: #eaf2fd;
+  box-shadow: inset 0 0 0 1px #c6dcf6;
+}
+
+.pt-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7aa7dc;
+  animation: pt-dot 1s ease-in-out infinite;
+}
+
+.pt-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.pt-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes pt-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: none; }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+
+@container (min-width: 600px) {
+  .pt-cols.thread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+}
+
+/* What you'd have to read: real records, above my face */
+.pt-mind {
+  position: relative;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.pt-cloud {
+  padding: 10px;
+  border: 1.2px solid #d5e3f5;
+  border-radius: 22px;
+  background: #f5f8fd;
+}
+
+.pt-recs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: 6px;
+}
+
+@container (max-width: 380px) {
+  .pt-recs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pt-rec {
+  min-width: 0;
+  padding: 5px 8px 6px;
+  border: 1px solid #e1e7f0;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 11.5px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.pt-rec.wide {
+  grid-column: 1 / -1;
+}
+
+.pt-rec.on {
+  opacity: 1;
+  transform: none;
+}
+
+.pt-rec.on.past {
+  opacity: 0.45;
+}
+
+.pt-rec.on.dropped {
+  opacity: 0.35;
+}
+
+.pt-rec.on.older {
+  opacity: 0.5;
+}
+
+.pt-rec.dropped .pt-rec-text,
+.pt-rec.dropped .pt-rec-line {
+  text-decoration: line-through;
+  text-decoration-color: rgba(0, 0, 0, 0.55);
+}
+
+.pt-rec-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+  color: var(--pt-muted);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pt-rec-head img {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border-radius: 3px;
+}
+
+.pt-rec-head time {
+  overflow: hidden;
+  margin-left: auto;
+  color: var(--pt-faint);
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+.pt-rec-text,
+.pt-rec-line {
+  color: #262626;
+  overflow-wrap: anywhere;
+}
+
+.pt-rec-text.video,
+.pt-rec-text.title {
+  font-weight: 600;
+}
+
+.pt-rec-line + .pt-rec-line {
+  margin-top: 1px;
+}
+
+.pt-rec-search {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid #dfe1e5;
+  border-radius: 999px;
+  color: #3c4043;
+}
+
+.pt-rec-search svg {
+  flex: none;
+  color: #7a7a7a;
+}
+
+.pt-rec-photos {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.pt-rec-photos img {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* The part that matters gets a highlighter stroke once the record lands. */
+.pt mark {
+  padding: 0 1px;
+  background: linear-gradient(#ffe68a, #ffe68a) no-repeat 0 88% / 0% 46%;
+  color: inherit;
+  transition: background-size 0.55s ease 0.45s;
+}
+
+.pt-rec.on mark,
+.pt-bubble.on mark {
+  background-size: 100% 46%;
+}
+
+.pt-rec.past mark {
+  background-size: 0% 46%;
+}
+
+.pt-tail {
+  position: relative;
+  height: 22px;
+}
+
+.pt-tail i {
+  position: absolute;
+  border: 1.2px solid #d5e3f5;
+  border-radius: 50%;
+  background: #f5f8fd;
+}
+
+.pt-tail i:first-child {
+  top: 2px;
+  left: calc(50% + 10px);
+  width: 11px;
+  height: 11px;
+}
+
+.pt-tail i:last-child {
+  top: 14px;
+  left: calc(50% + 3px);
+  width: 7px;
+  height: 7px;
+}
+
+.pt-face {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #eeeeee;
+  box-shadow: 0 0 0 1.2px #d5e3f5;
+}
+
+.pt-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.pt-face img.on {
+  opacity: 1;
+}
+
+.pt-face-year {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 7px);
+  transform: translateY(-50%);
+  color: var(--pt-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pt-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.pt-slot {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.pt-slot img {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border-radius: 3px;
+  opacity: 0.22;
+  transition: opacity 0.3s ease;
+}
+
+.pt-slot.lit img {
+  opacity: 1;
+}
+
+.pt-slot.lit::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid var(--pt-blue);
+  border-radius: 50%;
+  animation: pt-ring 0.7s ease-out both;
+}
+
+.pt-now {
+  width: 1.5px;
+  height: 18px;
+  background: var(--pt-text);
+}
+
+.pt-strip-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  color: var(--pt-faint);
+  font-size: 10px;
+}
+
+/* A record rises into my head, then lands on its card. */
+.pt-fly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 1.5px solid var(--pt-blue);
+  border-radius: 50%;
+  background: #ffffff;
+  pointer-events: none;
+  animation: pt-fly 0.62s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+
+.pt-fly img {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+}
+
+@keyframes pt-fly {
+  0% { transform: translate(var(--x0), var(--y0)); }
+  45% { transform: translate(var(--xm), var(--ym)) scale(0.75); }
+  55% { transform: translate(var(--xm), var(--ym)) scale(0.75); }
+  100% { transform: translate(var(--x1), var(--y1)); }
+}
+
+@keyframes pt-ring {
+  from { opacity: 1; transform: scale(0.8); }
+  to { opacity: 0; transform: scale(1.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt *,
+  .pt-svg * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .pt-rec.on mark,
+  .pt-bubble.on mark {
+    background-size: 100% 46%;
+  }
+}
+
+@media print {
+  .pt-bubble,
+  .pt-rec {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Untrained-model scores figure (Temporal User Models) */
+.tb {
+  --tb-text: #191919;
+  --tb-muted: #666666;
+  --tb-faint: #8e8e8e;
+  --tb-line: #ececec;
+  --tb-rule: #d9d9d9;
+  container-type: inline-size;
+  position: relative;
+  margin: 1.8rem 0;
+  padding: 14px clamp(12px, 3vw, 18px);
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--tb-text);
+  text-align: left;
+}
+
+.tb *,
+.tb *::before,
+.tb *::after {
+  box-sizing: border-box;
+}
+
+.tb-head {
+  display: block;
+  margin: 0 0 12px;
+}
+
+.tb-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tb-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--tb-muted);
+}
+
+
+
+
+.tb .tb-table {
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-col-label {
+  width: 36%;
+}
+
+.tb-short {
+  display: none;
+}
+
+.tb .tb-table th,
+.tb .tb-table td {
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  text-align: right;
+  vertical-align: baseline;
+}
+
+.tb .tb-table thead th {
+  padding-top: 0;
+  border-bottom: 1px solid var(--tb-rule);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--tb-muted);
+  vertical-align: bottom;
+}
+
+.tb .tb-table thead th:first-child,
+.tb .tb-table tbody th {
+  text-align: left;
+}
+
+.tb .tb-table .tb-group th {
+  padding: 14px 8px 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tb-text);
+}
+
+.tb .tb-table tbody:first-of-type .tb-group th {
+  padding-top: 10px;
+}
+
+.tb-group th span {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--tb-faint);
+}
+
+.tb .tb-table tbody tr:not(.tb-group) > * {
+  border-bottom: 1px solid var(--tb-line);
+}
+
+.tb .tb-table tbody th[scope='row'] {
+  font-weight: 400;
+}
+
+.tb .tb-table tbody th[scope='row'] span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--tb-faint);
+}
+
+.tb .tb-table td {
+  color: var(--tb-muted);
+}
+
+.tb .tb-table td.tb-best {
+  font-weight: 600;
+  color: var(--tb-text);
+}
+
+.tb .tb-table .tb-ceil {
+  border-left: 1px solid var(--tb-rule);
+}
+
+
+
+.tb-foot {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--tb-muted);
+}
+
+/* Checkpoint switcher and interval toggle */
+.tb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0 0 8px;
+}
+
+.tb-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: #f1f1f2;
+}
+
+.tb .tb-seg button {
+  appearance: none;
+  margin: 0;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--tb-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tb .tb-seg button:hover {
+  color: var(--tb-text);
+}
+
+.tb .tb-seg button[aria-pressed='true'] {
+  background: #ffffff;
+  color: var(--tb-text);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.tb .tb-seg button:focus-visible,
+.tb-toggle input:focus-visible + .tb-switch {
+  outline: 2px solid #4a7dff;
+  outline-offset: 1px;
+}
+
+.tb-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tb-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tb-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.tb-switch {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 14px;
+  border-radius: 7px;
+  background: #d4d4d4;
+  transition: background-color 0.15s;
+}
+
+.tb-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s;
+}
+
+.tb-toggle input:checked + .tb-switch {
+  background: var(--tb-text);
+}
+
+.tb-toggle input:checked + .tb-switch::after {
+  transform: translateX(10px);
+}
+
+.tb-ci-line {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--tb-faint);
+}
+
+.tb .tb-table td.tb-none {
+  color: var(--tb-faint);
+}
+
+.tb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb .tb-seg button,
+  .tb-switch,
+  .tb-switch::after {
+    transition: none;
+  }
+}
+
+@container (max-width: 420px) {
+  .tb-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tb-short {
+    display: inline;
+  }
+
+  .tb-seg {
+    display: flex;
+    width: 100%;
+  }
+
+  .tb .tb-seg button {
+    flex: 1 1 0;
+    padding: 3px 0;
+  }
+
+  .tb-toggle {
+    margin-left: auto;
+  }
+}
+
+@container (max-width: 380px) {
+  .tb .tb-table th,
+  .tb .tb-table td,
+  .tb .tb-table .tb-group th {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .tb .tb-table {
+    font-size: 12.5px;
+  }
+
+  .tb .tb-table thead th {
+    font-size: 11.5px;
+  }
+
+  .tb-col-label {
+    width: 33%;
+  }
+}
+
+/* Training pipeline figure (Temporal User Models): a stepper, one line joining its dots, over each step's text and its
+   made-up example. */
+.tp {
+  --tp-text: #191919;
+  --tp-muted: #666666;
+  --tp-faint: #9a9a9a;
+  --tp-line: #e6e6e9;
+  --tp-fill: #f2f2f4;
+  --tp-blue: #007aff;
+  --tp-green: #1f8a3b;
+  --tp-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  container: tp / inline-size;
+  margin: 1.8rem 0;
+  padding: 18px clamp(14px, 3vw, 20px) 20px;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--tp-text);
+  text-align: left;
+}
+
+.tp *,
+.tp *::before,
+.tp *::after {
+  box-sizing: border-box;
+}
+
+/* The stepper: three equal columns, so the dots sit at 1/6, 3/6 and 5/6 of the width and the line runs between the
+   first and last dot's centres, exactly. */
+.tp-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 18px;
+}
+
+.tp-track {
+  position: absolute;
+  top: 13px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--tp-line);
+}
+
+.tp-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--p));
+  border-radius: 1px;
+  background: var(--tp-blue);
+  transition: width 0.6s var(--tp-ease);
+}
+
+.tp-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--tp-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tp-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--tp-line);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tp-faint);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, transform 0.3s var(--tp-ease);
+}
+
+.tp-step.done .tp-dot {
+  box-shadow: inset 0 0 0 2px var(--tp-blue);
+  color: var(--tp-blue);
+}
+
+.tp-step.on .tp-dot {
+  background: var(--tp-blue);
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.14);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.tp-step-label {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.tp-step.on .tp-step-label {
+  color: var(--tp-text);
+  font-weight: 600;
+}
+
+.tp-step:active .tp-dot {
+  transform: scale(0.94);
+}
+
+.tp-step:focus-visible {
+  outline: none;
+}
+
+.tp-step:focus-visible .tp-dot {
+  outline: 2px solid var(--tp-blue);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .tp-step:not(.on):hover {
+    color: var(--tp-text);
+  }
+}
+
+/* The panel eases to the height of the step on show. */
+.tp-panels {
+  overflow: hidden;
+  transition: height 0.45s var(--tp-ease);
+}
+
+.tp-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  animation: tp-in 0.45s var(--tp-ease);
+}
+
+.tp-panel[hidden] {
+  display: none;
+}
+
+@keyframes tp-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.tp-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+
+/* Each step's example: a soft gray stage. */
+.tp-stage {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--tp-fill);
+}
+
+.tp-ex-label {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tp-faint);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-track i,
+  .tp-dot,
+  .tp-panels {
+    transition: none;
+  }
+
+  .tp-panel {
+    animation: none;
+  }
+}
+
+/* The three steps drawn (components/TumTaskSample.js, TumWarmStart.js, TumRl.js), each in three beats named at the
+   stage's top right. Tap a key or a box for details. */
+.tp-ex-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tp-ex-head .tp-ex-label {
+  margin-bottom: 0;
+}
+
+.tp .tp-phases {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tp-faint);
+}
+
+.tp .tp-phases li {
+  margin: 0;
+  padding: 0;
+  transition: color 0.3s ease;
+}
+
+.tp .tp-phases li + li::before {
+  content: '›';
+  margin-right: 5px;
+  color: var(--tp-faint);
+}
+
+.tp .tp-phases li.done {
+  color: var(--tp-muted);
+}
+
+.tp .tp-phases li.on {
+  color: var(--tp-text);
+}
+
+.ts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ts-board {
+  position: relative;
+  height: 214px;
+}
+
+.ts-years span {
+  position: absolute;
+  top: 118px;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tp-faint);
+}
+
+.tp .ts-box {
+  position: absolute;
+  top: 142px;
+  height: 72px;
+  margin: 0;
+  padding: 6px 9px;
+  border: 1px dashed #c9c9cf;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--tp-faint);
+  cursor: pointer;
+  transition: opacity 0.5s ease, background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, box-shadow 0.2s ease;
+}
+
+.tp .ts-box.live {
+  border-style: solid;
+  border-color: var(--tp-line);
+  color: var(--tp-muted);
+}
+
+.tp .ts-box.live.warm {
+  background: #ffffff;
+  color: var(--tp-text);
+}
+
+.tp .ts-box.live.rl {
+  border-color: transparent;
+  background: rgba(0, 122, 255, 0.08);
+  color: #0a5fc4;
+}
+
+.tp .ts-box.live.student {
+  background: #ffffff;
+  color: var(--tp-text);
+}
+
+.tp .ts-box.live.student.grew {
+  border-color: transparent;
+  background: rgba(0, 122, 255, 0.08);
+  color: #0a5fc4;
+}
+
+.tp .ts-box.sel {
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.5);
+}
+
+@container tp (max-width: 380px) {
+  .tp .ts-box {
+    padding: 6px 7px;
+    font-size: 10.5px;
+  }
+}
+
+.tp .ts-box:focus-visible {
+  outline: 2px solid var(--tp-blue);
+  outline-offset: 2px;
+}
+
+.ts-dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 1;
+  transform: translate(var(--x), var(--y)) scale(0);
+  transition: transform 0.9s var(--tp-ease), opacity 0.4s ease, background-color 0.4s ease, box-shadow 0.3s ease;
+  pointer-events: none;
+}
+
+.ts-dot.on {
+  transform: translate(var(--x), var(--y)) scale(1);
+}
+
+.ts-dot.ring {
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 3px #4a4a4f;
+}
+
+.ts-dot.drop {
+  opacity: 0.3;
+}
+
+.ts-dot.dim {
+  opacity: 0.15;
+}
+
+.ts-dot.gone {
+  opacity: 0;
+  transform: translate(var(--x), var(--y)) scale(0.3);
+}
+
+.ts-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tp .ts-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 10px 3px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--tp-line);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--tp-text);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.tp .ts-key[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--tp-text);
+}
+
+.tp .ts-key:focus-visible {
+  outline: 2px solid var(--tp-blue);
+  outline-offset: 2px;
+}
+
+.ts-key i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.ts-key i.ring {
+  width: 7px;
+  height: 7px;
+  margin: 0 1px;
+  background: #b4b4ba;
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 3px #4a4a4f;
+}
+
+.tp .ts-detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--tp-muted);
+}
+
+.tp .ts-detail[hidden] {
+  display: none;
+}
+
+.ts-detail b {
+  margin-right: 2px;
+  font-weight: 600;
+  color: var(--tp-text);
+}
+
+.ts-detail span {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--tp-text);
+}
+
+/* Warm start: one made-up moment. Sam's message, and what I actually sent (shown once the judge looks); three drafted
+   trajectories, each its lookups and then the reply, written line by line; the judge's verdict on each; the kept one
+   copied into the student. Two rows of task on a phone, the cards stacked. */
+.tw {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tw-task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.tw-cap {
+  margin: 0 0 3px 2px;
+  font-size: 10.5px;
+  color: var(--tp-faint);
+}
+
+.tw-them,
+.tw-mine {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.tw-them {
+  background: #e3e3e8;
+  color: var(--tp-text);
+}
+
+.tw-mine {
+  background: #8e8e93;
+  color: #ffffff;
+}
+
+.tw-sent {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.4s ease, transform 0.5s var(--tp-ease);
+}
+
+.tw.judged .tw-sent {
+  opacity: 1;
+  transform: none;
+}
+
+.tw-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+@container tp (min-width: 480px) {
+  .tw-task {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .tw-sent {
+    text-align: right;
+  }
+
+  .tw-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.tw-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 7px 9px 9px;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--tp-line);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.5s var(--tp-ease), box-shadow 0.3s ease;
+  transition-delay: calc(var(--d0) * 1ms);
+}
+
+.tw.drafted .tw-card {
+  opacity: 1;
+  transform: none;
+}
+
+.tw.judged .tw-card {
+  transition-delay: 0s;
+}
+
+.tw.judged .tw-card.no {
+  opacity: 0.5;
+}
+
+.tw.judged .tw-card.ok {
+  box-shadow: 0 0 0 1.5px var(--tp-green);
+}
+
+.tw.learnt .tw-card.no {
+  opacity: 0.3;
+}
+
+.tp .tw-who,
+.tp .tw-verdict,
+.tp .tw-student {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tp .tw-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 1px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tp-text);
+}
+
+.tw-who i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.tp .tw-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--tp-muted);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.3s ease, transform 0.35s var(--tp-ease);
+}
+
+.tw.judged .tw-verdict {
+  opacity: 1;
+  transform: none;
+}
+
+.tw-card.ok .tw-verdict {
+  color: var(--tp-green);
+}
+
+.tw-verdict svg circle {
+  fill: #9a9a9f;
+}
+
+.tw-card.ok .tw-verdict svg circle {
+  fill: var(--tp-green);
+}
+
+.tw-verdict svg path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tw-look {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px 1px 5px;
+  border-radius: 5px;
+  background: var(--tp-fill);
+  font: 10.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--tp-muted);
+}
+
+.tw-look svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.tw-reply {
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: var(--tp-blue);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.tw-card .tw-look,
+.tw-card .tw-reply {
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.3s ease, transform 0.35s var(--tp-ease);
+  transition-delay: calc(var(--d) * 1ms);
+}
+
+.tw.drafted .tw-card .tw-look,
+.tw.drafted .tw-card .tw-reply {
+  opacity: 1;
+  transform: none;
+}
+
+.tp .tw-student {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  padding: 7px 10px 9px;
+  border: 1px dashed #c9c9cf;
+  border-radius: 9px;
+  transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.2s ease;
+}
+
+.tw-student-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tp-faint);
+  transition: color 0.5s ease;
+}
+
+.tp .tw.learnt .tw-student {
+  border-style: solid;
+  border-color: transparent;
+  background: rgba(0, 122, 255, 0.08);
+}
+
+.tw.learnt .tw-student-name {
+  color: #0a5fc4;
+}
+
+.tp .tw-student.sel {
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.5);
+}
+
+.tw-learnt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.4s ease 0.25s, transform 0.6s var(--tp-ease) 0.25s;
+}
+
+.tw.learnt .tw-learnt {
+  opacity: 1;
+  transform: none;
+}
+
+.tw-learnt .tw-look {
+  background: #ffffff;
+}
+
+.tp .tw-who:focus-visible,
+.tp .tw-verdict:focus-visible,
+.tp .tw-student:focus-visible {
+  outline: 2px solid var(--tp-blue);
+  outline-offset: 2px;
+}
+
+/* RL in three beats: the replies the model samples, then the judge's score on each, then the replies after RL; beside
+   them the held-out score at step 1 (the warm start's baseline) and at the end. Scores come in after the rows, the bar
+   after the scores. */
+.tr {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tr .tw-sent {
+  opacity: 1;
+  transform: none;
+}
+
+.tr-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+@container tp (min-width: 480px) {
+  .tr-main {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    align-items: stretch;
+  }
+}
+
+.tr-samples {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 152px;
+  padding: 8px 10px 10px;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--tp-line);
+}
+
+.tp .tr-who,
+.tp .tr-score,
+.tp .tr-chart {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tp .tr-who {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: 11px;
+}
+
+.tr-who b {
+  font-weight: 600;
+  color: var(--tp-text);
+}
+
+.tr-ver {
+  color: var(--tp-muted);
+  animation: tr-flash 0.9s ease;
+}
+
+@keyframes tr-flash {
+  from {
+    color: var(--tp-blue);
+  }
+}
+
+.tr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  animation: tr-in 0.4s var(--tp-ease) both;
+  animation-delay: calc(var(--i) * 120ms);
+}
+
+@keyframes tr-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.tp .tr-score {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  animation: tr-in 0.35s var(--tp-ease) both;
+  animation-delay: calc(750ms + var(--i) * 150ms);
+}
+
+.tr-score i {
+  position: relative;
+  width: 30px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #e3e3e8;
+}
+
+.tr-score i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--v) * 100%);
+  border-radius: 3px;
+  background: var(--tp-green);
+}
+
+.tr-score b {
+  width: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tp-text);
+}
+
+.tp .tr-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--tp-line);
+  transition: box-shadow 0.2s ease;
+}
+
+.tp .tr-chart.sel {
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.5);
+}
+
+.tp .tr-who:focus-visible,
+.tp .tr-score:focus-visible,
+.tp .tr-chart:focus-visible {
+  outline: 2px solid var(--tp-blue);
+  outline-offset: 2px;
+}
+
+.tr-chart-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tp-text);
+}
+
+.tr-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tr-readout {
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--tp-text);
+}
+
+.tr-plot {
+  position: relative;
+  display: block;
+  height: 64px;
+  margin-top: auto;
+  border-bottom: 1px solid var(--tp-line);
+  touch-action: pan-y;
+}
+
+.tr-plot svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tr-plot path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tr-raw path {
+  stroke: #c9ccd3;
+  stroke-width: 1;
+}
+
+.tr-avg path {
+  stroke: var(--tp-blue);
+  stroke-width: 2;
+}
+
+/* The faint steps fade in, then the average draws itself left to right. */
+.tr-raw {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.4s;
+}
+
+.tr-avg {
+  clip-path: inset(-4px 100% -4px -4px);
+  transition: clip-path 1.5s var(--tp-ease) 0.6s;
+}
+
+.tr-chart.drawn .tr-raw {
+  opacity: 1;
+}
+
+.tr-chart.drawn .tr-avg {
+  clip-path: inset(-4px -4px -4px -4px);
+}
+
+.tr-end {
+  position: absolute;
+  left: 100%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--tp-blue);
+  box-shadow: 0 0 0 2px #ffffff;
+  opacity: 0;
+  transition: opacity 0.3s ease 2s;
+}
+
+.tr-chart.drawn .tr-end {
+  opacity: 1;
+}
+
+.tr-cross {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.tr-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #8e96a6;
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+.tr-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--tp-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-dot,
+  .tp .ts-box,
+  .tw-sent,
+  .tw-card,
+  .tw-card .tw-look,
+  .tw-card .tw-reply,
+  .tp .tw-verdict,
+  .tp .tw-student,
+  .tw-learnt,
+  .tr-raw,
+  .tr-avg,
+  .tr-end {
+    transition: none;
+  }
+
+  .tr-ver,
+  .tr-row,
+  .tp .tr-score {
+    animation: none;
+  }
+}
+
+/* The hill climb (components/TumHillClimb.js): every model trained, in the order run. Two sizes, two hues (Mini
+   orange, Small blue); faint dots are runs, short dashes seed means, the step line each size's running
+   best, hollow rings the untrained models. It draws in, then zooms to each point where a running best rose. */
+.hc {
+  --hc-text: #191919;
+  --hc-muted: #666666;
+  --hc-mini: #e8710a;
+  --hc-small: #257de0;
+  margin: 1.8rem 0;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--hc-text);
+  overflow: hidden;
+}
+
+.hc *,
+.hc *::before,
+.hc *::after {
+  box-sizing: border-box;
+}
+
+.hc-head {
+  padding: 16px 18px 0;
+}
+
+.hc-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+
+.hc-metrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 10px;
+  padding: 2px;
+  border-radius: 9px;
+  background: #f1f1f2;
+}
+
+.hc-metric {
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--hc-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hc-metric.on {
+  background: #ffffff;
+  color: var(--hc-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.hc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 10px;
+  color: var(--hc-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.hc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hc-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.hc-legend .mini i {
+  background: var(--hc-mini);
+}
+
+.hc-legend .small i {
+  background: var(--hc-small);
+}
+
+.hc-legend .untr i {
+  border: 1.5px solid var(--hc-muted);
+}
+
+.hc-legend .best i {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--hc-muted);
+}
+
+.hc-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 0 18px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.hc-info b {
+  font-weight: 700;
+}
+
+.hc-what {
+  color: var(--hc-muted);
+}
+
+.hc-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hc-val i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.hc-val.mini i {
+  background: var(--hc-mini);
+}
+
+.hc-val.small i {
+  background: var(--hc-small);
+}
+
+.hc-plot {
+  position: relative;
+  margin-top: 4px;
+  padding-bottom: 6px;
+  touch-action: pan-y;
+}
+
+.hc-plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.hc-grid {
+  stroke: #efefef;
+  stroke-width: 1;
+}
+
+.hc-axis {
+  stroke: #d4d4d4;
+  stroke-width: 1;
+}
+
+.hc-tick,
+.hc-xtick {
+  fill: var(--hc-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-xtick.on {
+  fill: var(--hc-text);
+  font-weight: 700;
+}
+
+.hc-ref line {
+  stroke: #a8a8a8;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.hc-ref text {
+  fill: var(--hc-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* The column hovered. */
+.hc-band {
+  fill: #000000;
+  fill-opacity: 0.04;
+}
+
+.hc-run {
+  opacity: 0;
+  stroke: none;
+}
+
+.hc-run.mini {
+  fill: var(--hc-mini);
+}
+
+.hc-run.small {
+  fill: var(--hc-small);
+}
+
+.hc-mean {
+  opacity: 0;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hc-mean.mini {
+  stroke: var(--hc-mini);
+}
+
+.hc-mean.small {
+  stroke: var(--hc-small);
+}
+
+.hc-best {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.hc-best.mini {
+  stroke: var(--hc-mini);
+}
+
+.hc-best.small {
+  stroke: var(--hc-small);
+}
+
+.hc-untr {
+  fill: #ffffff;
+  stroke-width: 1.8;
+  opacity: 0;
+}
+
+.hc-untr.mini {
+  stroke: var(--hc-mini);
+}
+
+.hc-untr.small {
+  stroke: var(--hc-small);
+}
+
+.hc-up {
+  stroke: #ffffff;
+  stroke-width: 2;
+  opacity: 0;
+  transition: r 0.2s;
+}
+
+.hc-up.mini {
+  fill: var(--hc-mini);
+}
+
+.hc-up.small {
+  fill: var(--hc-small);
+}
+
+/* Drawn: dots fade in, then the running best draws left to right. A metric switch remounts them, so it plays again. */
+.hc.drawn .hc-run {
+  animation: hc-fade-run 0.5s ease forwards;
+}
+
+.hc.drawn .hc-mean,
+.hc.drawn .hc-untr {
+  animation: hc-fade 0.5s ease forwards;
+}
+
+.hc.drawn .hc-best {
+  animation: hc-draw 1.3s cubic-bezier(0.45, 0, 0.25, 1) 0.3s forwards;
+}
+
+.hc.drawn .hc-up {
+  animation: hc-fade 0.3s ease 1.4s forwards;
+}
+
+@keyframes hc-fade-run {
+  to {
+    opacity: 0.32;
+  }
+}
+
+@keyframes hc-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hc-hit {
+  fill: transparent;
+}
+
+.hc.narrow .hc-head {
+  padding: 14px 14px 0;
+}
+
+.hc.narrow .hc-info {
+  padding: 0 14px;
+}
+
+.hc.narrow .hc-metric {
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc.drawn .hc-run,
+  .hc.drawn .hc-mean,
+  .hc.drawn .hc-untr,
+  .hc.drawn .hc-best,
+  .hc.drawn .hc-up {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+
+}
+
+/* Architecture figure (Temporal User Models) */
+.arch {
+  --arch-text: #191919;
+  --arch-muted: #666666;
+  --arch-faint: #9a9a9a;
+  --arch-line: #e4e4e4;
+  --arch-blue: #257de0;
+  --arch-bubble: #007aff;
+  margin: 1.8rem 0;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--arch-text);
+  text-align: left;
+  overflow: hidden;
+}
+
+.arch *,
+.arch *::before,
+.arch *::after {
+  box-sizing: border-box;
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.12fr);
+  padding: 16px 18px 10px;
+}
+
+.arch-label {
+  margin: 0 0 6px 2px;
+  color: var(--arch-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.arch-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 196px;
+  padding: 10px;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+}
+
+.arch-now {
+  color: var(--arch-faint);
+  font: 10.5px/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
+  text-align: center;
+}
+
+.arch-bubble {
+  max-width: 88%;
+  padding: 6px 11px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.arch-bubble.on {
+  opacity: 1;
+  transform: none;
+}
+
+.arch-bubble.in {
+  align-self: flex-start;
+  background: rgba(0, 0, 0, 0.08);
+  border-bottom-left-radius: 5px;
+}
+
+.arch-bubble.out {
+  align-self: flex-end;
+  background: var(--arch-bubble);
+  color: #ffffff;
+  border-bottom-right-radius: 5px;
+}
+
+.arch-wires {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 56px;
+  padding: 18px 6px 0;
+}
+
+.arch-wire {
+  position: relative;
+  height: 2px;
+  background: var(--arch-line);
+}
+
+.arch-wire::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  border: 5px solid transparent;
+}
+
+.arch-wire.in::after {
+  right: -4px;
+  border-left-color: #c9c9c9;
+}
+
+.arch-wire.out::after {
+  left: -4px;
+  border-right-color: #c9c9c9;
+}
+
+.arch-dot {
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--arch-blue);
+  animation: 0.6s ease-in-out both;
+}
+
+.arch-wire.in .arch-dot {
+  animation-name: arch-go-x;
+}
+
+.arch-wire.out .arch-dot {
+  animation-name: arch-back-x;
+}
+
+@keyframes arch-go-x {
+  from { left: 0; }
+  to { left: calc(100% - 8px); }
+}
+
+@keyframes arch-back-x {
+  from { left: calc(100% - 8px); }
+  to { left: 0; }
+}
+
+.arch-harness {
+  padding: 8px 12px 10px;
+  border: 1.5px dashed #d2d2d2;
+  border-radius: 12px;
+}
+
+.arch-model {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.arch-model.busy {
+  border-color: #a9c9ef;
+  box-shadow: 0 0 0 3px rgba(37, 125, 224, 0.12);
+}
+
+.arch-model-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.arch-model-sub {
+  color: var(--arch-muted);
+  font-size: 11.5px;
+}
+
+.arch-face {
+  flex: none;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eeeeee;
+}
+
+.arch-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arch-link {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  height: 40px;
+  margin-left: 22px;
+}
+
+.arch-rail {
+  position: relative;
+  flex: none;
+  width: 2px;
+  background: var(--arch-line);
+}
+
+.arch-ping {
+  position: absolute;
+  left: -2.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--arch-blue);
+  animation: arch-ping 0.5s ease-in-out both;
+}
+
+@keyframes arch-ping {
+  0% { top: 0; }
+  50% { top: calc(100% - 7px); }
+  100% { top: 0; }
+}
+
+.arch-query {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.post-body .arch-query code,
+.arch-query code {
+  overflow: hidden;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #f2f2f2;
+  color: #333333;
+  font: 11px/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: arch-fade 0.2s ease both;
+}
+
+@keyframes arch-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.arch-count {
+  flex: none;
+  color: var(--arch-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-query-wait {
+  color: var(--arch-faint);
+  font-size: 11.5px;
+}
+
+.arch-lib {
+  --cut: 50%;
+  position: relative;
+  height: 37px;
+  margin-top: 27px;
+}
+
+.arch-strips {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.arch-before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+  transition: clip-path 0.9s ease;
+}
+
+.arch-scan-box {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 0;
+  width: var(--cut);
+  overflow: hidden;
+}
+
+.arch-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  animation: arch-scan 0.5s linear both;
+}
+
+@keyframes arch-scan {
+  from { left: -28px; }
+  to { left: 100%; }
+}
+
+.arch-cut {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: var(--cut);
+  width: 1.5px;
+  background: var(--arch-text);
+  transition: left 0.9s ease;
+}
+
+.arch-cut-tag {
+  position: absolute;
+  top: -24px;
+  left: clamp(38px, var(--cut), calc(100% - 38px));
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--arch-text);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: left 0.9s ease;
+}
+
+.arch-lib-key {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--arch-faint);
+  font-size: 11px;
+}
+
+.arch-lib-key span:first-child {
+  color: var(--arch-muted);
+  font-weight: 600;
+}
+
+.arch-versions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 0 14px;
+}
+
+.arch-versions button {
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid #e2e2e2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--arch-muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.arch-versions button:hover {
+  border-color: #cfcfcf;
+  color: var(--arch-text);
+}
+
+.arch-versions button[aria-pressed='true'] {
+  border-color: var(--arch-text);
+  background: var(--arch-text);
+  color: #ffffff;
+}
+
+.arch-versions button:focus-visible {
+  outline: 2px solid var(--arch-blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .arch-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 14px 8px;
+  }
+
+  .arch-chat {
+    min-height: 0;
+  }
+
+  .arch-wires {
+    flex-direction: row;
+    gap: 48px;
+    height: 40px;
+    padding: 6px 0;
+  }
+
+  .arch-wire {
+    width: 2px;
+    height: 100%;
+  }
+
+  .arch-wire::after {
+    top: auto;
+    left: -4px;
+    right: auto;
+  }
+
+  .arch-wire.in::after {
+    bottom: -4px;
+    border-color: transparent;
+    border-top-color: #c9c9c9;
+  }
+
+  .arch-wire.out::after {
+    top: -4px;
+    border-color: transparent;
+    border-bottom-color: #c9c9c9;
+  }
+
+  .arch-dot {
+    top: auto;
+    left: -3px;
+  }
+
+  .arch-wire.in .arch-dot {
+    animation-name: arch-go-y;
+  }
+
+  .arch-wire.out .arch-dot {
+    animation-name: arch-back-y;
+  }
+}
+
+@keyframes arch-go-y {
+  from { top: 0; }
+  to { top: calc(100% - 8px); }
+}
+
+@keyframes arch-back-y {
+  from { top: calc(100% - 8px); }
+  to { top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-bubble,
+  .arch-model,
+  .arch-before,
+  .arch-cut,
+  .arch-cut-tag {
+    transition: none;
+  }
+}
+
+/* A text typing itself out (streaming.js, Temporal User Models): the words still to come keep their place unseen, and
+   a highlight in it waits for the whole text before it sweeps in. */
+.stream-rest {
+  visibility: hidden;
+}
+
+.chg-card .streaming mark {
+  background-size: 0% 100%;
+}
+
+.pt .streaming mark {
+  background-size: 0% 46%;
+}
+
+/* Two kinds of decisions (Temporal User Models): two panels played in step. Type A reads a couple of records and is
+   sure; Type B reads across years and keeps swinging. Side by side, stacked on a phone. */
+.dt {
+  --dt-text: #191919;
+  --dt-muted: #666666;
+  --dt-faint: #9a9a9a;
+  --dt-dot: #d6d6dc;
+  --dt-blue: #007aff;
+  --dt-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  container-type: inline-size;
+  margin: 1.8rem 0;
+  padding: 16px clamp(14px, 3vw, 20px) 18px;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--dt-text);
+  text-align: left;
+}
+
+.dt *,
+.dt *::before,
+.dt *::after {
+  box-sizing: border-box;
+}
+
+.dt-head {
+  display: block;
+  margin: 0 0 12px;
+}
+
+.dt-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dt-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+@container (max-width: 540px) {
+  .dt-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dt-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f6f6f8;
+}
+
+.dt-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dt-name {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.dt-name span {
+  display: block;
+  font-weight: 400;
+  color: var(--dt-muted);
+}
+
+.dt-count {
+  flex: none;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dt-faint);
+}
+
+.dt-cap {
+  margin: 0 0 3px 2px;
+  font-size: 10.5px;
+  color: var(--dt-faint);
+}
+
+.dt .dt-bubble {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.dt .dt-them {
+  background: #e3e3e8;
+  color: var(--dt-text);
+}
+
+.dt .dt-me {
+  background: var(--dt-blue);
+  color: #ffffff;
+  text-align: left;
+}
+
+.dt-time {
+  display: grid;
+  gap: 2px;
+}
+
+.dt-dots {
+  position: relative;
+  height: 22px;
+  border-bottom: 1px solid #e2e2e6;
+}
+
+.dt-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--dt-dot);
+}
+
+.dt-dot.lit {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--dt-blue);
+  box-shadow: 0 0 0 1.5px #f6f6f8;
+  animation: dt-pop 0.5s var(--dt-ease);
+}
+
+@keyframes dt-pop {
+  from {
+    transform: scale(2.4);
+    opacity: 0.25;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.dt-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--dt-faint);
+}
+
+.dt .dt-reads {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 2.9em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--dt-text);
+}
+
+.dt .dt-reads li {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: dt-in 0.35s var(--dt-ease);
+}
+
+.dt .dt-reads li.old {
+  color: var(--dt-faint);
+}
+
+@keyframes dt-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dt-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--dt-faint);
+}
+
+.dt-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: #e2e2e6;
+}
+
+.dt-trail {
+  position: absolute;
+  top: -3px;
+  width: 1.5px;
+  height: 8px;
+  margin-left: -0.75px;
+  background: #b9cff5;
+}
+
+.dt-track b {
+  position: absolute;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 2px solid #c6c6cc;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: left 0.5s var(--dt-ease), border-color 0.3s ease;
+}
+
+.dt-track b.on {
+  border-color: var(--dt-blue);
+}
+
+.dt-reply {
+  align-self: flex-end;
+  max-width: 85%;
+  text-align: right;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.4s ease, transform 0.5s var(--dt-ease);
+}
+
+.dt-reply.on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-dot.lit,
+  .dt .dt-reads li {
+    animation: none;
+  }
+
+  .dt-track b,
+  .dt-reply {
+    transition: none;
+  }
+}
+
+/* How a decentralized eval would run (TumDecentralized) */
+.de {
+  --de-text: #191919;
+  --de-muted: #666666;
+  --de-faint: #9a9a9a;
+  --de-line: #e2e2e6;
+  --de-dot: #d6d6dc;
+  --de-blue: #007aff;
+  --de-green: #1f8a4c;
+  --de-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  container-type: inline-size;
+  margin: 1.8rem 0;
+  padding: 16px clamp(14px, 3vw, 20px) 18px;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--de-text);
+  text-align: left;
+}
+
+.de *,
+.de *::before,
+.de *::after {
+  box-sizing: border-box;
+}
+
+.de-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 6px;
+}
+
+.de-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.de .de-phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--de-faint);
+}
+
+.de .de-phases li {
+  margin: 0;
+  padding: 0;
+  transition: color 0.3s ease;
+}
+
+.de .de-phases li + li::before {
+  content: '›';
+  margin-right: 5px;
+  color: var(--de-faint);
+}
+
+.de .de-phases li.done {
+  color: var(--de-muted);
+}
+
+.de .de-phases li.on {
+  color: var(--de-blue);
+}
+
+.de-flow {
+  position: relative;
+  display: grid;
+  gap: 40px;
+}
+
+.de-wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.de-wires line {
+  stroke: #d0d0d6;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.de-card {
+  position: relative;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f6f6f8;
+}
+
+.de-kicker {
+  margin-bottom: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--de-faint);
+}
+
+.de-exp,
+.de-res {
+  justify-self: center;
+  width: min(100%, 420px);
+}
+
+.de-q {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.de-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.de-parts span {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--de-line);
+  font-size: 11px;
+  color: var(--de-muted);
+}
+
+.de-macs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@container (max-width: 560px) {
+  .de-macs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .de-flow {
+    gap: 14px;
+  }
+
+  .de-wires,
+  .de-chip,
+  .de-mac-top span {
+    display: none;
+  }
+}
+
+.de-mac {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
+  transition: box-shadow 0.3s ease;
+}
+
+.de-mac.de-run,
+.de-mac.de-review {
+  box-shadow: 0 0 0 1.5px var(--de-blue);
+}
+
+.de-mac-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.de-mac-top span {
+  font-size: 10px;
+  color: var(--de-faint);
+}
+
+.de-note {
+  font-size: 11px;
+  color: var(--de-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.de-lib {
+  position: relative;
+  height: 20px;
+  margin: 2px 0;
+  border-bottom: 1px solid var(--de-line);
+}
+
+.de-lib i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--de-dot);
+  transition: background 0.3s ease, transform 0.3s var(--de-ease);
+}
+
+.de-lib i.lit {
+  background: var(--de-blue);
+  transform: scale(1.3);
+}
+
+.de-status {
+  min-height: 2.6em;
+  font-size: 11px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--de-muted);
+}
+
+.de-review .de-status,
+.de-sent .de-status {
+  color: var(--de-text);
+}
+
+.de-ok {
+  color: var(--de-green);
+  font-weight: 700;
+}
+
+.de .de-rows {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.de .de-rows li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 34px 58px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.de-who {
+  font-weight: 600;
+}
+
+.de-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #e7e7ec;
+  overflow: hidden;
+}
+
+.de-bar b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--de-blue);
+  transition: width 0.6s var(--de-ease);
+}
+
+.de-num {
+  text-align: right;
+}
+
+.de-n {
+  color: var(--de-faint);
+}
+
+.de-avg {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--de-muted);
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.4s ease, transform 0.5s var(--de-ease);
+}
+
+.de-avg.on {
+  opacity: 1;
+  transform: none;
+}
+
+.de-avg b {
+  color: var(--de-text);
+}
+
+.de-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.de-chip.on {
+  opacity: 1;
+}
+
+.de-chip.go {
+  transition: opacity 0.25s ease, transform 0.9s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.de-code {
+  background: #191919;
+  color: #ffffff;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.de-score {
+  background: var(--de-blue);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .de-lib i,
+  .de-bar b,
+  .de-avg,
+  .de-mac,
+  .de .de-phases li {
+    transition: none;
+  }
+}
+
+/* Inkling 2 Mini, texting as me (TumMiniSamples) */
+.ms {
+  --ms-text: #191919;
+  --ms-muted: #666666;
+  --ms-faint: #9a9a9a;
+  --ms-blue: #007aff;
+  --ms-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  container-type: inline-size;
+  margin: 1.8rem 0;
+  padding: 16px clamp(14px, 3vw, 20px) 18px;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--ms-text);
+  text-align: left;
+}
+
+.ms *,
+.ms *::before,
+.ms *::after {
+  box-sizing: border-box;
+}
+
+.ms-head {
+  display: grid;
+  gap: 3px;
+  margin: 0 0 12px;
+}
+
+.ms-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ms-sub {
+  font-size: 12px;
+  color: var(--ms-muted);
+}
+
+.ms-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 0 12px;
+  padding: 2px;
+  border-radius: 9px;
+  background: #f1f1f2;
+}
+
+.ms-tab {
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ms-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms-tab.on {
+  background: #ffffff;
+  color: var(--ms-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Every pair sits in the same cell, so the figure keeps the height of the tallest and switching doesn't move the page. */
+.ms-pages {
+  display: grid;
+}
+
+.ms-page {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  visibility: hidden;
+}
+
+.ms-page.on {
+  visibility: visible;
+}
+
+@container (max-width: 460px) {
+  .ms-page {
+    display: flex;
+    gap: 10px;
+    margin: 0 calc(-1 * clamp(14px, 3vw, 20px));
+    padding: 0 clamp(14px, 3vw, 20px) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 clamp(14px, 3vw, 20px);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ms-chat {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+}
+
+.ms-chat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 9px;
+  background: #f6f6f8;
+  overflow: hidden;
+}
+
+.ms-top {
+  display: grid;
+  gap: 1px;
+  padding: 8px 11px 7px;
+  border-bottom: 1px solid #e6e6ea;
+  background: #fbfbfc;
+}
+
+.ms-top b {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ms-top span {
+  font-size: 10.5px;
+  color: var(--ms-faint);
+}
+
+.ms-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 8px 10px;
+}
+
+.ms-msg {
+  display: flex;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.3s ease, transform 0.45s var(--ms-ease);
+}
+
+.ms-msg.on {
+  opacity: 1;
+  transform: none;
+}
+
+.ms-msg span {
+  max-width: 88%;
+  padding: 4px 9px;
+  border-radius: 13px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ms-them span {
+  background: #e3e3e8;
+  color: var(--ms-text);
+}
+
+.ms-me {
+  justify-content: flex-end;
+}
+
+.ms-me span {
+  background: var(--ms-blue);
+  color: #ffffff;
+}
+
+.ms-last + .ms-msg {
+  margin-top: 5px;
+}
+
+.ms-gap {
+  align-self: center;
+  margin: 2px 0;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ms-faint);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ms-gap.on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-msg,
+  .ms-gap {
+    transition: none;
+  }
 }

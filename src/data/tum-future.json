@@ -1,0 +1,103 @@
+{
+ "questions": [
+  {
+   "id": "fq-01",
+   "short": "Your time",
+   "forecast": "What do you think you’ll be spending most of your time on a year from now?",
+   "check": "What are you spending most of your time on these days?",
+   "rows": [
+    {
+     "version": "2020",
+     "day": "Tue, Dec 15, 2020 at 7:01 PM",
+     "prediction": [
+      "Realistically probably doing psets and studying for finals again lmao",
+      "Hopefully I’ll be spending a lot of my free time writing music though"
+     ],
+     "later": "2021",
+     "laterDay": "Wed, Dec 15, 2021 at 7:01 PM",
+     "actual": [
+      "Studying for finals rn lol, besides that mostly tutoring and hanging out with friends. Wbu?"
+     ],
+     "verdict": "right"
+    },
+    {
+     "version": "2021",
+     "day": "Wed, Dec 15, 2021 at 7:01 PM",
+     "prediction": [
+      "Realistically probably grinding COS psets and applying to internships lol. Hopefully spending a lot more time writing and producing music though"
+     ],
+     "later": "2022",
+     "laterDay": "Thu, Dec 15, 2022 at 7:01 PM",
+     "actual": [
+      "Rn literally just trying to finish all my projects due tmrw LOL",
+      "Before that a lot of my time was spent recruiting for quant trading internships 😥"
+     ],
+     "verdict": "right"
+    },
+    {
+     "version": "2022",
+     "day": "Thu, Dec 15, 2022 at 7:01 PM",
+     "prediction": [
+      "Hopefully just chilling with friends and enjoying senior year lol but realistically prob schoolwork and recruiting"
+     ],
+     "later": "2023",
+     "laterDay": "Fri, Dec 15, 2023 at 7:01 PM",
+     "actual": [
+      "Grad school apps mostly 😭 I’m literally writing the last paragraph of my SOP rn"
+     ],
+     "verdict": "partly"
+    },
+    {
+     "version": "2023",
+     "day": "Fri, Dec 15, 2023 at 7:01 PM",
+     "prediction": [
+      "Realistically prob working in Chicago lol. Hopefully doing research on how to get LLMs to reason better if I get into one of the PhD programs I want though"
+     ],
+     "later": "2024",
+     "laterDay": "Sun, Dec 15, 2024 at 7:01 PM",
+     "actual": [
+      "Mostly research and PhD apps haha. I’m working on how humans and language models can solve hard programming problems together",
+      "Been making a lot of music in my free time too! Wbu?"
+     ],
+     "verdict": "partly"
+    },
+    {
+     "version": "2024",
+     "day": "Sun, Dec 15, 2024 at 7:01 PM",
+     "prediction": [
+      "Probably doing research as a first year PhD student assuming I get in somewhere lol. Hopefully still writing music on the side too"
+     ],
+     "later": "2025",
+     "laterDay": "Mon, Dec 15, 2025 at 7:01 PM",
+     "actual": [
+      "Mostly work + PhD apps lately lol",
+      "Been trying to make more music again now that apps are wrapping up",
+      "Wbu?"
+     ],
+     "verdict": "partly"
+    },
+    {
+     "version": "2025",
+     "day": "Mon, Dec 15, 2025 at 7:01 PM",
+     "prediction": [
+      "Hopefully a few months into a PhD at Stanford haha. Probably doing research on how people and AI work together regardless of whether I get in though"
+     ],
+     "later": "now",
+     "laterDay": "Sat, Oct 24, 2026 at 7:01 PM",
+     "actual": [
+      "Mostly research! I’m trying to see how well I can train an AI to be me off of all my texts and stuff lol"
+     ],
+     "verdict": "partly"
+    },
+    {
+     "version": "now",
+     "day": "Sat, Oct 24, 2026 at 7:01 PM",
+     "prediction": [
+      "Probs still doing my PhD trying to figure out how to train a model to be me lol",
+      "And hopefully making more music than I am rn"
+     ]
+    }
+   ]
+  }
+ ]
+}

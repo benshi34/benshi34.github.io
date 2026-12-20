@@ -1,0 +1,1602 @@
+{
+ "versions": [
+  {
+   "tick": "untr.",
+   "stage": "untrained",
+   "what": "Untrained, with the lookup tool"
+  },
+  {
+   "tick": "v2",
+   "stage": "warm",
+   "what": "Warm start: learn from Sol playing me"
+  },
+  {
+   "tick": "RL1",
+   "stage": "rl",
+   "what": "RL on decisions, from v2"
+  },
+  {
+   "tick": "3a",
+   "stage": "prompt",
+   "what": "v2 with relationship profiles in the prompt"
+  },
+  {
+   "tick": "3b",
+   "stage": "rl",
+   "what": "Decision RL with relationship profiles"
+  },
+  {
+   "tick": "4a",
+   "stage": "warm",
+   "what": "v2 trained for two epochs"
+  },
+  {
+   "tick": "2",
+   "stage": "rl",
+   "what": "RL on decisions and recall questions"
+  },
+  {
+   "tick": "1",
+   "stage": "warm",
+   "what": "Warm start with hindsight thoughts"
+  },
+  {
+   "tick": "1b",
+   "stage": "warm",
+   "what": "Warm start with hindsight thoughts, second try"
+  },
+  {
+   "tick": "5",
+   "stage": "rl",
+   "what": "Decision and recall RL, two passes"
+  },
+  {
+   "tick": "6",
+   "stage": "rl",
+   "what": "Adds recall questions asked mid-chat"
+  },
+  {
+   "tick": "7a",
+   "stage": "rl",
+   "what": "Adds a penalty for confident wrong answers"
+  },
+  {
+   "tick": "7b",
+   "stage": "rl",
+   "what": "Decisions and mid-chat recall only"
+  },
+  {
+   "tick": "9a",
+   "stage": "rl",
+   "what": "7b plus decisions that need a lookup"
+  },
+  {
+   "tick": "9b",
+   "stage": "rl",
+   "what": "9a plus a bonus for finding the right record"
+  },
+  {
+   "tick": "13",
+   "stage": "rl",
+   "what": "7b plus the wrong-answer penalty"
+  },
+  {
+   "tick": "v3h",
+   "stage": "warm",
+   "what": "Warm start with hinted searches"
+  },
+  {
+   "tick": "15",
+   "stage": "rl",
+   "what": "7a’s RL from the hinted warm start"
+  },
+  {
+   "tick": "v4",
+   "stage": "warm",
+   "what": "Warm start adds the teacher’s simulated chats, lookups included"
+  },
+  {
+   "tick": "17t",
+   "stage": "warm",
+   "what": "Kimi K2.6 as the teacher, with its thinking"
+  },
+  {
+   "tick": "17p",
+   "stage": "warm",
+   "what": "Kimi K2.6 as the teacher, without"
+  },
+  {
+   "tick": "18",
+   "stage": "warm",
+   "what": "The teacher’s lookups, stitched to my real reply"
+  },
+  {
+   "tick": "RL v4",
+   "stage": "rl",
+   "what": "7a’s RL, from v4"
+  },
+  {
+   "tick": "v4b",
+   "stage": "warm",
+   "what": "v4 with twice the simulated chats"
+  },
+  {
+   "tick": "v5a",
+   "stage": "warm",
+   "what": "A better teacher writes the simulated chats"
+  },
+  {
+   "tick": "v5ar",
+   "stage": "warm",
+   "what": "v5a, and the model sees 300 of my real texts when it replies"
+  },
+  {
+   "tick": "v4b +real",
+   "stage": "prompt",
+   "what": "v4b shown my real texts, no retraining"
+  },
+  {
+   "tick": "v5ar ½",
+   "stage": "warm",
+   "what": "v5ar at half the training steps"
+  },
+  {
+   "tick": "v5br",
+   "stage": "warm",
+   "what": "v5ar with the decision and lookup demos redone by the better teacher"
+  },
+  {
+   "tick": "v5br ½",
+   "stage": "warm",
+   "what": "v5br at half the training steps"
+  },
+  {
+   "tick": "v5c",
+   "stage": "warm",
+   "what": "v5ar plus the best of 3 teacher drafts where the teacher missed"
+  },
+  {
+   "tick": "v5c agree",
+   "stage": "warm",
+   "what": "As v5c, only where 2 of 3 drafts agree"
+  },
+  {
+   "tick": "v6",
+   "stage": "warm",
+   "what": "v5ar plus chats and reflection posed at mid-2020, 2022 and 2024"
+  },
+  {
+   "tick": "v5op",
+   "stage": "warm",
+   "what": "v5ar plus the model’s own replies that match my call"
+  }
+ ],
+ "metrics": [
+  {
+   "key": "decisions",
+   "label": "Decisions",
+   "short": "Decisions",
+   "what": "Reward on 600 held-out moments",
+   "fmt": "num2",
+   "refs": [
+    {
+     "label": "Sol, the teacher",
+     "v": 0.946,
+     "to": 23.5
+    },
+    {
+     "label": "The better teacher",
+     "v": 1.007,
+     "from": 23.5
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "size": "Mini",
+     "v": 0.42,
+     "kind": "untrained"
+    },
+    {
+     "x": 0,
+     "size": "Small",
+     "v": 0.56,
+     "kind": "untrained"
+    },
+    {
+     "x": 1,
+     "size": "Mini",
+     "v": 0.746,
+     "kind": "run"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 0.852,
+     "kind": "mean"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 0.867,
+     "kind": "run"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 0.837,
+     "kind": "run"
+    },
+    {
+     "x": 2,
+     "size": "Mini",
+     "v": 0.782,
+     "kind": "run"
+    },
+    {
+     "x": 2,
+     "size": "Small",
+     "v": 0.898,
+     "kind": "run"
+    },
+    {
+     "x": 3,
+     "size": "Mini",
+     "v": 0.728,
+     "kind": "run"
+    },
+    {
+     "x": 4,
+     "size": "Mini",
+     "v": 0.734,
+     "kind": "run"
+    },
+    {
+     "x": 5,
+     "size": "Mini",
+     "v": 0.756,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 0.763,
+     "kind": "mean"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 0.783,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 0.743,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Small",
+     "v": 0.887,
+     "kind": "run"
+    },
+    {
+     "x": 7,
+     "size": "Mini",
+     "v": 0.657,
+     "kind": "run"
+    },
+    {
+     "x": 8,
+     "size": "Mini",
+     "v": 0.674,
+     "kind": "run"
+    },
+    {
+     "x": 9,
+     "size": "Mini",
+     "v": 0.735,
+     "kind": "run"
+    },
+    {
+     "x": 10,
+     "size": "Mini",
+     "v": 0.732,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 0.7283,
+     "kind": "mean"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 0.707,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 0.728,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 0.75,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 0.7687,
+     "kind": "mean"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 0.762,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 0.742,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 0.802,
+     "kind": "run"
+    },
+    {
+     "x": 13,
+     "size": "Mini",
+     "v": 0.764,
+     "kind": "run"
+    },
+    {
+     "x": 14,
+     "size": "Mini",
+     "v": 0.775,
+     "kind": "run"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 0.7635,
+     "kind": "mean"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 0.729,
+     "kind": "run"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 0.798,
+     "kind": "run"
+    },
+    {
+     "x": 16,
+     "size": "Mini",
+     "v": 0.679,
+     "kind": "run"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 0.7295,
+     "kind": "mean"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 0.724,
+     "kind": "run"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 0.735,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 0.6885,
+     "kind": "mean"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 0.694,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 0.683,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Small",
+     "v": 0.86,
+     "kind": "run"
+    },
+    {
+     "x": 19,
+     "size": "Small",
+     "v": 0.8,
+     "kind": "run"
+    },
+    {
+     "x": 20,
+     "size": "Small",
+     "v": 0.786,
+     "kind": "run"
+    },
+    {
+     "x": 21,
+     "size": "Small",
+     "v": 0.74,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 0.747,
+     "kind": "mean"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 0.731,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 0.763,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Small",
+     "v": 0.873,
+     "kind": "run"
+    },
+    {
+     "x": 23,
+     "size": "Mini",
+     "v": 0.707,
+     "kind": "run"
+    },
+    {
+     "x": 23,
+     "size": "Small",
+     "v": 0.836,
+     "kind": "run"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 0.7075,
+     "kind": "mean"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 0.699,
+     "kind": "run"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 0.716,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 0.727,
+     "kind": "mean"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 0.723,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 0.731,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 0.855,
+     "kind": "mean"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 0.848,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 0.862,
+     "kind": "run"
+    },
+    {
+     "x": 26,
+     "size": "Mini",
+     "v": 0.713,
+     "kind": "run"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 0.766,
+     "kind": "mean"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 0.766,
+     "kind": "run"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 0.766,
+     "kind": "run"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 0.7235,
+     "kind": "mean"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 0.668,
+     "kind": "run"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 0.779,
+     "kind": "run"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 0.7785,
+     "kind": "mean"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 0.773,
+     "kind": "run"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 0.784,
+     "kind": "run"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 0.8955,
+     "kind": "mean"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 0.9,
+     "kind": "run"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 0.891,
+     "kind": "run"
+    },
+    {
+     "x": 31,
+     "size": "Small",
+     "v": 0.872,
+     "kind": "run"
+    },
+    {
+     "x": 32,
+     "size": "Small",
+     "v": 0.88,
+     "kind": "run"
+    },
+    {
+     "x": 33,
+     "size": "Mini",
+     "v": 0.7505,
+     "kind": "mean"
+    },
+    {
+     "x": 33,
+     "size": "Mini",
+     "v": 0.761,
+     "kind": "run"
+    },
+    {
+     "x": 33,
+     "size": "Mini",
+     "v": 0.74,
+     "kind": "run"
+    }
+   ],
+   "stops": [
+    {
+     "x": 1,
+     "moves": [
+      {
+       "size": "Mini",
+       "before": 0.42,
+       "after": 0.746,
+       "untrained": true
+      },
+      {
+       "size": "Small",
+       "before": 0.56,
+       "after": 0.852,
+       "untrained": true
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "moves": [
+      {
+       "size": "Mini",
+       "before": 0.746,
+       "after": 0.782
+      },
+      {
+       "size": "Small",
+       "before": 0.852,
+       "after": 0.898
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "facts",
+   "label": "Facts in chat",
+   "short": "Facts",
+   "what": "Known facts it gets right in 24 simulated chats",
+   "fmt": "pct",
+   "refs": [
+    {
+     "label": "Sol, the teacher",
+     "v": 0.635,
+     "to": 23.5
+    },
+    {
+     "label": "The better teacher",
+     "v": 0.672,
+     "from": 23.5
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "size": "Mini",
+     "v": 0.516,
+     "kind": "untrained"
+    },
+    {
+     "x": 0,
+     "size": "Small",
+     "v": 0.505,
+     "kind": "untrained"
+    },
+    {
+     "x": 1,
+     "size": "Mini",
+     "v": 0.277,
+     "kind": "mean"
+    },
+    {
+     "x": 1,
+     "size": "Mini",
+     "v": 0.219,
+     "kind": "run"
+    },
+    {
+     "x": 1,
+     "size": "Mini",
+     "v": 0.335,
+     "kind": "run"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 0.38,
+     "kind": "mean"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 0.385,
+     "kind": "run"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 0.375,
+     "kind": "run"
+    },
+    {
+     "x": 2,
+     "size": "Mini",
+     "v": 0.188,
+     "kind": "run"
+    },
+    {
+     "x": 2,
+     "size": "Small",
+     "v": 0.205,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 0.2265,
+     "kind": "mean"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 0.224,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 0.229,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Small",
+     "v": 0.25,
+     "kind": "run"
+    },
+    {
+     "x": 10,
+     "size": "Mini",
+     "v": 0.297,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 0.362,
+     "kind": "mean"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 0.422,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 0.247,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 0.417,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 0.2567,
+     "kind": "mean"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 0.328,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 0.286,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 0.156,
+     "kind": "run"
+    },
+    {
+     "x": 13,
+     "size": "Mini",
+     "v": 0.172,
+     "kind": "run"
+    },
+    {
+     "x": 14,
+     "size": "Mini",
+     "v": 0.307,
+     "kind": "run"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 0.294,
+     "kind": "mean"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 0.359,
+     "kind": "run"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 0.229,
+     "kind": "run"
+    },
+    {
+     "x": 16,
+     "size": "Mini",
+     "v": 0.318,
+     "kind": "run"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 0.323,
+     "kind": "mean"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 0.302,
+     "kind": "run"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 0.344,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 0.431,
+     "kind": "mean"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 0.505,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 0.299,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 0.489,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Small",
+     "v": 0.5415,
+     "kind": "mean"
+    },
+    {
+     "x": 18,
+     "size": "Small",
+     "v": 0.51,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Small",
+     "v": 0.573,
+     "kind": "run"
+    },
+    {
+     "x": 21,
+     "size": "Small",
+     "v": 0.411,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 0.4495,
+     "kind": "mean"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 0.446,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 0.453,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Small",
+     "v": 0.615,
+     "kind": "run"
+    },
+    {
+     "x": 23,
+     "size": "Mini",
+     "v": 0.375,
+     "kind": "run"
+    },
+    {
+     "x": 23,
+     "size": "Small",
+     "v": 0.583,
+     "kind": "run"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 0.4715,
+     "kind": "mean"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 0.49,
+     "kind": "run"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 0.453,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 0.3825,
+     "kind": "mean"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 0.385,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 0.38,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 0.5735,
+     "kind": "mean"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 0.604,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 0.543,
+     "kind": "run"
+    },
+    {
+     "x": 26,
+     "size": "Mini",
+     "v": 0.312,
+     "kind": "run"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 0.4115,
+     "kind": "mean"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 0.406,
+     "kind": "run"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 0.417,
+     "kind": "run"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 0.4375,
+     "kind": "mean"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 0.443,
+     "kind": "run"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 0.432,
+     "kind": "run"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 0.375,
+     "kind": "mean"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 0.359,
+     "kind": "run"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 0.391,
+     "kind": "run"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 0.4845,
+     "kind": "mean"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 0.505,
+     "kind": "run"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 0.464,
+     "kind": "run"
+    },
+    {
+     "x": 31,
+     "size": "Small",
+     "v": 0.568,
+     "kind": "run"
+    }
+   ],
+   "stops": [
+    {
+     "x": 11,
+     "moves": [
+      {
+       "size": "Mini",
+       "before": 0.297,
+       "after": 0.362
+      }
+     ]
+    },
+    {
+     "x": 18,
+     "moves": [
+      {
+       "size": "Mini",
+       "before": 0.362,
+       "after": 0.431
+      },
+      {
+       "size": "Small",
+       "before": 0.38,
+       "after": 0.5415
+      }
+     ]
+    },
+    {
+     "x": 22,
+     "moves": [
+      {
+       "size": "Small",
+       "before": 0.5415,
+       "after": 0.615
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "style",
+   "label": "Sounds like me",
+   "short": "Style",
+   "what": "Style score out of 10 in simulated chats",
+   "fmt": "num1",
+   "refs": [
+    {
+     "label": "Sol, the teacher",
+     "v": 6.292,
+     "to": 23.5
+    },
+    {
+     "label": "The better teacher",
+     "v": 7.903,
+     "from": 23.5
+    },
+    {
+     "label": "My real chats",
+     "v": 8.19
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "size": "Mini",
+     "v": 2.903,
+     "kind": "untrained"
+    },
+    {
+     "x": 0,
+     "size": "Small",
+     "v": 3.125,
+     "kind": "untrained"
+    },
+    {
+     "x": 1,
+     "size": "Mini",
+     "v": 5.028,
+     "kind": "run"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 6.035,
+     "kind": "mean"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 6.139,
+     "kind": "run"
+    },
+    {
+     "x": 1,
+     "size": "Small",
+     "v": 5.931,
+     "kind": "run"
+    },
+    {
+     "x": 2,
+     "size": "Mini",
+     "v": 5.069,
+     "kind": "run"
+    },
+    {
+     "x": 2,
+     "size": "Small",
+     "v": 6.097,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 5.132,
+     "kind": "mean"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 5.083,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Mini",
+     "v": 5.181,
+     "kind": "run"
+    },
+    {
+     "x": 6,
+     "size": "Small",
+     "v": 6.0,
+     "kind": "run"
+    },
+    {
+     "x": 10,
+     "size": "Mini",
+     "v": 5.083,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 4.9587,
+     "kind": "mean"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 4.806,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 5.042,
+     "kind": "run"
+    },
+    {
+     "x": 11,
+     "size": "Mini",
+     "v": 5.028,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 5.2457,
+     "kind": "mean"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 5.306,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 5.139,
+     "kind": "run"
+    },
+    {
+     "x": 12,
+     "size": "Mini",
+     "v": 5.292,
+     "kind": "run"
+    },
+    {
+     "x": 13,
+     "size": "Mini",
+     "v": 4.917,
+     "kind": "run"
+    },
+    {
+     "x": 14,
+     "size": "Mini",
+     "v": 5.319,
+     "kind": "run"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 5.2085,
+     "kind": "mean"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 4.889,
+     "kind": "run"
+    },
+    {
+     "x": 15,
+     "size": "Mini",
+     "v": 5.528,
+     "kind": "run"
+    },
+    {
+     "x": 16,
+     "size": "Mini",
+     "v": 4.597,
+     "kind": "run"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 4.6525,
+     "kind": "mean"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 4.847,
+     "kind": "run"
+    },
+    {
+     "x": 17,
+     "size": "Mini",
+     "v": 4.458,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 4.788,
+     "kind": "mean"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 4.914,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Mini",
+     "v": 4.662,
+     "kind": "run"
+    },
+    {
+     "x": 18,
+     "size": "Small",
+     "v": 5.806,
+     "kind": "run"
+    },
+    {
+     "x": 21,
+     "size": "Small",
+     "v": 5.764,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 5.118,
+     "kind": "mean"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 5.042,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Mini",
+     "v": 5.194,
+     "kind": "run"
+    },
+    {
+     "x": 22,
+     "size": "Small",
+     "v": 5.958,
+     "kind": "run"
+    },
+    {
+     "x": 23,
+     "size": "Mini",
+     "v": 5.069,
+     "kind": "run"
+    },
+    {
+     "x": 23,
+     "size": "Small",
+     "v": 6.042,
+     "kind": "run"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 5.4165,
+     "kind": "mean"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 5.5,
+     "kind": "run"
+    },
+    {
+     "x": 24,
+     "size": "Mini",
+     "v": 5.333,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 5.9235,
+     "kind": "mean"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 5.944,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Mini",
+     "v": 5.903,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 7.194,
+     "kind": "mean"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 7.194,
+     "kind": "run"
+    },
+    {
+     "x": 25,
+     "size": "Small",
+     "v": 7.194,
+     "kind": "run"
+    },
+    {
+     "x": 26,
+     "size": "Mini",
+     "v": 4.833,
+     "kind": "run"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 5.8335,
+     "kind": "mean"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 5.806,
+     "kind": "run"
+    },
+    {
+     "x": 27,
+     "size": "Mini",
+     "v": 5.861,
+     "kind": "run"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 6.0065,
+     "kind": "mean"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 6.194,
+     "kind": "run"
+    },
+    {
+     "x": 28,
+     "size": "Mini",
+     "v": 5.819,
+     "kind": "run"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 6.028,
+     "kind": "mean"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 6.042,
+     "kind": "run"
+    },
+    {
+     "x": 29,
+     "size": "Mini",
+     "v": 6.014,
+     "kind": "run"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 7.2915,
+     "kind": "mean"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 7.444,
+     "kind": "run"
+    },
+    {
+     "x": 30,
+     "size": "Small",
+     "v": 7.139,
+     "kind": "run"
+    },
+    {
+     "x": 31,
+     "size": "Small",
+     "v": 7.278,
+     "kind": "run"
+    }
+   ],
+   "stops": [
+    {
+     "x": 1,
+     "moves": [
+      {
+       "size": "Mini",
+       "before": 2.903,
+       "after": 5.028,
+       "untrained": true
+      },
+      {
+       "size": "Small",
+       "before": 3.125,
+       "after": 6.035,
+       "untrained": true
+      }
+     ]
+    },
+    {
+     "x": 25,
+     "moves": [
+      {
+       "size": "Mini",
+       "before": 5.4165,
+       "after": 5.9235
+      },
+      {
+       "size": "Small",
+       "before": 6.097,
+       "after": 7.194
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

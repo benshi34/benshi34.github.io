@@ -17,6 +17,110 @@ function Sparkle({ x, y, fill, className = '' }) {
   );
 }
 
+// Temporal User Models: a past self and a present self chatting across time.
+function TemporalUserModelsArt() {
+  return (
+    <svg viewBox="0 0 150 100" aria-hidden="true">
+      <rect width="150" height="100" fill="#edf3fd" />
+      <line
+        x1="18"
+        y1="86"
+        x2="132"
+        y2="86"
+        stroke="#bfd2ee"
+        strokeWidth="1.6"
+        strokeDasharray="0.5 4"
+        strokeLinecap="round"
+      />
+      <circle cx="40" cy="86" r="2.4" fill="#a9cbfb" />
+      <circle cx="108" cy="86" r="2.8" fill="#3b82f6" />
+      <text x="40" y="96.5" textAnchor="middle" fontSize="6.5" fill="#8ea6c8">
+        2019
+      </text>
+      <text x="108" y="96.5" textAnchor="middle" fontSize="6.5" fill="#3b82f6">
+        now
+      </text>
+
+      <path
+        className="tum-link"
+        d="M53 60 Q73 42 91 55"
+        stroke="#a9cbfb"
+        strokeWidth="1.6"
+        strokeDasharray="0.5 4"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      <ellipse cx="40" cy="79" rx="9" ry="1.8" fill="#d6e3f6" />
+      <g transform="translate(40 66)">
+        <g className="tum-past">
+          <path
+            d="M0 -10.5 q1.5 -5 5.5 -4"
+            stroke="#a9cbfb"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <ellipse rx="12" ry="11" fill="#a9cbfb" />
+          <g className="pa-blink">
+            <ellipse cx="-4" cy="-1" rx="1.4" ry="1.9" fill="#1d2b44" />
+            <ellipse cx="4" cy="-1" rx="1.4" ry="1.9" fill="#1d2b44" />
+          </g>
+          <circle cx="-7.5" cy="3.5" r="2" fill="#ff9fb8" opacity="0.75" />
+          <circle cx="7.5" cy="3.5" r="2" fill="#ff9fb8" opacity="0.75" />
+          <path
+            d="M-2 3.5 Q0 5.5 2 3.5"
+            stroke="#1d2b44"
+            strokeWidth="1"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </g>
+      </g>
+
+      <ellipse cx="108" cy="79" rx="13" ry="2.2" fill="#d6e3f6" />
+      <g transform="translate(108 62)">
+        <g className="tum-now">
+          <ellipse rx="16" ry="15" fill="#3b82f6" />
+          <g className="pa-blink pa-blink-slow">
+            <ellipse cx="-5.5" cy="-1.5" rx="1.9" ry="2.5" fill="#0f1d3a" />
+            <ellipse cx="5.5" cy="-1.5" rx="1.9" ry="2.5" fill="#0f1d3a" />
+          </g>
+          <circle cx="-10" cy="4" r="2.6" fill="#ff9fb8" opacity="0.7" />
+          <circle cx="10" cy="4" r="2.6" fill="#ff9fb8" opacity="0.7" />
+          <path
+            d="M-3 4 Q0 7 3 4"
+            stroke="#0f1d3a"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </g>
+      </g>
+
+      <g transform="translate(12 24)">
+        <g className="tum-bubble-past">
+          <rect width="36" height="16" rx="8" fill="#fff" />
+          <path d="M22 15 L30 22 L30 15 Z" fill="#fff" />
+          <circle className="pa-dot" cx="11" cy="8" r="1.8" fill="#8fb8f5" />
+          <circle className="pa-dot pa-dot-2" cx="18" cy="8" r="1.8" fill="#8fb8f5" />
+          <circle className="pa-dot pa-dot-3" cx="25" cy="8" r="1.8" fill="#8fb8f5" />
+        </g>
+      </g>
+
+      <g transform="translate(94 12)">
+        <g className="tum-bubble-now">
+          <rect width="40" height="18" rx="9" fill="#fff" />
+          <path d="M12 17 L14 25 L19 17 Z" fill="#fff" />
+          <g transform="translate(20 9.6) scale(1.3)">
+            <path className="pa-beat" d={HEART} fill="#ff6b8a" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 // Homecoming: bits of your data flying home, and the house is happy about it.
 function HomecomingArt() {
   return (
@@ -205,6 +309,7 @@ function PhdApplicationArt() {
 }
 
 const SCENES = {
+  'temporal-user-models': TemporalUserModelsArt,
   homecoming: HomecomingArt,
   'impersona-env': ImpersonaEnvArt,
   'phd-application-process': PhdApplicationArt,

@@ -1,0 +1,137 @@
+{
+ "chats": [
+  {
+   "id": "now-to-2019",
+   "short": "Now → 2019",
+   "text": "You now texts you from 2019",
+   "textingAs": "now",
+   "replying": "2019",
+   "topic": "",
+   "day": "Sun, Dec 15, 2019 at 6:33 PM",
+   "turns": [
+    {
+     "theirs": {
+      "texts": [
+       "Wait lol does this actually work",
+       "It’s Ben from 2026",
+       "Did u just send a friend a recording of yourself singing Jolly Christmas fires considerably"
+      ]
+     },
+     "reply": {
+      "texts": [
+       "Wait wtf",
+       "How do you know that lmao"
+      ]
+     }
+    },
+    {
+     "theirs": {
+      "texts": [
+       "Bc I’m literally u LOL",
+       "I still have the texts",
+       "Wait this is so trippy",
+       "What do u want to know"
+      ]
+     },
+     "reply": {
+      "texts": [
+       "Omg",
+       "I have so many questions",
+       "Where did I end up going to college",
+       "Do I still write songs"
+      ]
+     }
+    },
+    {
+     "theirs": {
+      "texts": [
+       "PRINCETON LOL",
+       "And yes omg",
+       "U literally take a songwriting class at Princeton sophomore year",
+       "I’ve also gotten rly into producing my own songs",
+       "I’m so happy that was ur second question 🥹"
+      ]
+     },
+     "reply": {
+      "texts": [
+       "WAIT",
+       "I GOT INTO PRINCETON???",
+       "Omg",
+       "Can you send me one of your songs",
+       "I wanna hear what I sound like in 7 years lmao"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "2020-to-2024-risk-b",
+   "short": "2020 → 2024",
+   "text": "You from 2020 asks you from 2024 about the biggest risk it took",
+   "textingAs": "2020",
+   "replying": "2024",
+   "topic": "What’s the biggest risk you’ve taken?",
+   "day": "Sun, Dec 15, 2024 at 5:40 PM",
+   "turns": [
+    {
+     "theirs": {
+      "texts": [
+       "Wait so what’s the biggest risk you’ve taken in the past 4 years",
+       "And was it worth it haha"
+      ]
+     },
+     "reply": {
+      "texts": [
+       "Honestly prob reneging on my full time quant offer to do AI research at Princeton for 6 months lmao",
+       "Like I had quite literally 0 intention of doing research long term until I published my first paper",
+       "And then all of a sudden I wanted to do a PhD",
+       "Ask me again when I get into grad school but so far yes haha",
+       "I think I would’ve been pretty miserable doing quant"
+      ]
+     }
+    },
+    {
+     "theirs": {
+      "texts": [
+       "Wait what the fuck I wanna do a PhD??",
+       "What was the paper on lmao",
+       "And how’d you even get into research in the first place"
+      ]
+     },
+     "reply": {
+      "texts": [
+       "LOL ik",
+       "You actually intern at Facebook sophomore summer and come out of it pretty disillusioned with software engineering",
+       "And then junior fall this thing called ChatGPT comes out and everyone loses their fucking minds over AI",
+       "So I spent like all of winter break reading a natural language processing textbook",
+       "And then cold emailed a prof at Princeton asking if I could do research with him haha",
+       "My first paper was basically on how well AI could solve USACO problems (think math olympiad but for coding)",
+       "Which is kinda absurd considering I don’t think u know how to code outside of 126 yet lmao",
+       "We got it to go from solving like 9% of the problems to 20% by having it critique its own solutions + look at how similar problems were solved",
+       "I think I just rly liked being able to come up with some random idea and then spend the entire day coding it up to see if it worked"
+      ]
+     }
+    },
+    {
+     "theirs": {
+      "texts": [
+       "Wait AI can write code now??",
+       "Also how the fuck did you convince mom and dad that reneging on a quant offer to do research for 6 months was a good idea lmao",
+       "Like what was the plan if you didn’t get into grad school"
+      ]
+     },
+     "reply": {
+      "texts": [
+       "Yea like u could literally copy paste the instructions for a COS 126 assignment into ChatGPT and it’d spit out the entire thing in Java in like 10 seconds lmao",
+       "The funny thing is the quant job WAS the backup plan",
+       "Like I applied to PhD programs senior year and I was gonna take the job if I didn’t get in anywhere I wanted to go",
+       "And then when that actually happened I was like wait fuck I still wanna do research LOL",
+       "I think it helped that Princeton was paying me to do research so I could at least tell mom and dad I had a job haha",
+       "But yea if I don’t get in this cycle I’ll prob have to recruit for jobs again 😭"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

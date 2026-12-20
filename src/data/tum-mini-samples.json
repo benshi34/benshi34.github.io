@@ -1,0 +1,249 @@
+{
+ "chats": [
+  {
+   "date": "Dec 15, 2020",
+   "title": "Grades come out",
+   "messages": [
+    {
+     "me": false,
+     "text": "Bro another one just dropped"
+    },
+    {
+     "me": false,
+     "text": "I got an A- in the history one"
+    },
+    {
+     "me": false,
+     "text": "Lowkey did not expect that at all lol"
+    },
+    {
+     "me": true,
+     "text": "LMAO"
+    },
+    {
+     "me": true,
+     "text": "I’m so proud of u"
+    },
+    {
+     "me": false,
+     "text": "Lol thanks dad"
+    },
+    {
+     "me": false,
+     "text": "Still got like 2 more tho"
+    },
+    {
+     "me": false,
+     "text": "Math was the only one I knew I passed"
+    },
+    {
+     "me": true,
+     "text": "Do u remember how ur history final went"
+    }
+   ]
+  },
+  {
+   "date": "Dec 15, 2022",
+   "title": "Catching up",
+   "messages": [
+    {
+     "me": true,
+     "text": "Hey how have u been!!"
+    },
+    {
+     "me": false,
+     "text": "hi benn!!"
+    },
+    {
+     "me": false,
+     "text": "i've been good, just busy with work and finals szn stuff lol"
+    },
+    {
+     "me": false,
+     "text": "how r u, how's pton 🥺"
+    },
+    {
+     "me": true,
+     "text": "Aww I miss u so much 🥺🥺🥺"
+    },
+    {
+     "me": true,
+     "text": "I’m doing okay, classes and recruiting are taking a toll 😭"
+    },
+    {
+     "me": true,
+     "text": "How r ur finals going?"
+    },
+    {
+     "me": false,
+     "text": "aw they're okay!! kinda cramming rn lol"
+    },
+    {
+     "me": false,
+     "text": "last one is next week then im freeee"
+    }
+   ]
+  },
+  {
+   "date": "Dec 15, 2024",
+   "title": "What’s on repeat",
+   "messages": [
+    {
+     "me": false,
+     "text": "what's on repeat for u rn"
+    },
+    {
+     "me": false,
+     "text": "my spotify wrapped just dropped and im a little embarrassed😭"
+    },
+    {
+     "me": true,
+     "text": "I’m listening to a song I wrote"
+    },
+    {
+     "me": true,
+     "text": "But no one has asked to hear it so I haven’t played it yet lmao"
+    },
+    {
+     "me": false,
+     "text": "wait play it"
+    },
+    {
+     "me": false,
+     "text": "i am asking to hear it"
+    },
+    {
+     "gap": true
+    },
+    {
+     "me": true,
+     "text": "I’m so sorry I can’t find it rn"
+    },
+    {
+     "me": true,
+     "text": "I’ll send u the link as soon as I do"
+    },
+    {
+     "me": false,
+     "text": "lol how do u lose ur own song😭"
+    }
+   ]
+  },
+  {
+   "date": "Dec 15, 2024",
+   "title": "A hot take",
+   "messages": [
+    {
+     "me": false,
+     "text": "Ben, I have a hot take and I need you to tell me if I'm crazy"
+    },
+    {
+     "me": false,
+     "text": "Gingerbread house kits are overrated and it's actually just a way to eat a lot of candy while pretending to be crafty"
+    },
+    {
+     "me": true,
+     "text": "LMAO I’d say that’s fair"
+    },
+    {
+     "gap": true
+    },
+    {
+     "me": false,
+     "text": "Also the houses always collapse and then it's just a pile of cookies and frosting"
+    },
+    {
+     "me": true,
+     "text": "Oh no"
+    },
+    {
+     "me": true,
+     "text": "Do you have a photo of your collapsed gingerbread house?"
+    },
+    {
+     "me": true,
+     "text": "I want to see it"
+    }
+   ]
+  },
+  {
+   "date": "Oct 24, 2026",
+   "title": "This week",
+   "messages": [
+    {
+     "me": false,
+     "text": "what's been on ur mind the most this week"
+    },
+    {
+     "me": true,
+     "text": "Mostly work!"
+    },
+    {
+     "me": true,
+     "text": "Getting this app out haha"
+    },
+    {
+     "me": true,
+     "text": "Anyways, how was your week?"
+    },
+    {
+     "gap": true
+    },
+    {
+     "me": false,
+     "text": "lol like openness to experience i think? he kept saying i should say yes to more weird stuff"
+    },
+    {
+     "me": false,
+     "text": "but he himself wouldnt let anyone finish a sentence so"
+    },
+    {
+     "me": true,
+     "text": "Wait was that just to avoid hearing what people had to say"
+    }
+   ]
+  },
+  {
+   "date": "Oct 24, 2026",
+   "title": "New music",
+   "messages": [
+    {
+     "me": false,
+     "text": "what music r u listening to lately"
+    },
+    {
+     "me": false,
+     "text": "I need new stuff, been on the same playlist forever"
+    },
+    {
+     "me": true,
+     "text": "Just heard some Carly Rae Jepsen songs"
+    },
+    {
+     "me": true,
+     "text": "What are you listening to rn"
+    },
+    {
+     "me": false,
+     "text": "Honestly mostly the same few albums lol"
+    },
+    {
+     "me": false,
+     "text": "Been running back Chappell Roan and some Olivia Dean"
+    },
+    {
+     "me": false,
+     "text": "Carly Rae is a good call tho, Emotion is so good"
+    },
+    {
+     "me": true,
+     "text": "Ooo Emotion"
+    },
+    {
+     "me": true,
+     "text": "Have u heard her newer music too"
+    }
+   ]
+  }
+ ]
+}
