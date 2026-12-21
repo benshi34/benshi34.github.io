@@ -6,59 +6,14 @@
    "photo": "2020"
   },
   {
-   "version": "h2021-06",
-   "date": "2021-06-15",
-   "photo": "2021"
-  },
-  {
-   "version": "h2021-12",
-   "date": "2021-12-15",
-   "photo": "2021"
-  },
-  {
-   "version": "h2022-06",
-   "date": "2022-06-15",
-   "photo": "2022"
-  },
-  {
    "version": "h2022-12",
    "date": "2022-12-15",
    "photo": "2022"
   },
   {
-   "version": "h2023-06",
-   "date": "2023-06-15",
-   "photo": "2023"
-  },
-  {
-   "version": "h2023-12",
-   "date": "2023-12-15",
-   "photo": "2023"
-  },
-  {
-   "version": "h2024-06",
-   "date": "2024-06-15",
-   "photo": "2024"
-  },
-  {
    "version": "h2024-12",
    "date": "2024-12-15",
    "photo": "2024"
-  },
-  {
-   "version": "h2025-06",
-   "date": "2025-06-15",
-   "photo": "2025"
-  },
-  {
-   "version": "h2025-12",
-   "date": "2025-12-15",
-   "photo": "2025"
-  },
-  {
-   "version": "h2026-06",
-   "date": "2026-06-15",
-   "photo": "now"
   },
   {
    "version": "now",
@@ -68,161 +23,88 @@
  ],
  "series": [
   {
-   "value": 0.08,
-   "lo": -0.54,
-   "hi": 0.71
+   "value": 0.76,
+   "lo": 0.39,
+   "hi": 1.21
   },
   {
-   "value": 0.0,
-   "lo": -0.5,
-   "hi": 0.5
+   "value": 0.41,
+   "lo": 0.16,
+   "hi": 0.69
   },
   {
-   "value": 0.33,
-   "lo": -0.12,
-   "hi": 0.92
-  },
-  {
-   "value": 0.79,
-   "lo": 0.29,
-   "hi": 1.29
-  },
-  {
-   "value": 0.38,
-   "lo": -0.17,
-   "hi": 0.92
-  },
-  {
-   "value": 0.75,
-   "lo": 0.42,
-   "hi": 1.08
-  },
-  {
-   "value": 0.5,
-   "lo": -0.04,
-   "hi": 1.04
-  },
-  {
-   "value": 0.46,
-   "lo": 0.17,
-   "hi": 0.79
-  },
-  {
-   "value": 0.5,
-   "lo": -0.21,
-   "hi": 1.25
-  },
-  {
-   "value": 0.79,
-   "lo": 0.25,
-   "hi": 1.38
-  },
-  {
-   "value": 0.29,
-   "lo": 0.04,
-   "hi": 0.58
-  },
-  {
-   "value": 0.25,
-   "lo": -0.12,
-   "hi": 0.62
+   "value": 0.41,
+   "lo": 0.18,
+   "hi": 0.67
   }
  ],
- "span": 2.7,
+ "span": 1.02,
  "stops": [
   {
-   "i": 1,
-   "kind": "low",
-   "question": "What do you do when you’re really stressed?",
-   "a": {
-    "texts": [
-     "Usually I go for a walk and listen to music or talk it out with a friend. What’s going on?"
-    ],
-    "marks": [
-     "go for a walk and listen to music",
-     "talk it out with a friend"
-    ]
-   },
-   "b": {
-    "texts": [
-     "I usually go for a walk and listen to music. Sometimes it helps to just talk it out with someone too",
-     "What’s going on?"
-    ],
-    "marks": [
-     "go for a walk and listen to music",
-     "talk it out with someone too"
-    ]
-   }
-  },
-  {
-   "i": 3,
-   "kind": "peak",
-   "question": "What would you do with a completely free year?",
-   "a": {
-    "texts": [
-     "I’d probably spend a few months at a time living in different countries. Like actually get to know a place and make friends there instead of just visiting for a week",
-     "What about you?"
-    ],
-    "marks": [
-     "living in different countries",
-     "get to know a place and make friends there"
-    ]
-   },
-   "b": {
-    "texts": [
-     "Honestly I’d prob move to Nashville and see how far I could get with songwriting in a year lol",
-     "Wbu"
-    ],
-    "marks": [
-     "move to Nashville",
-     "see how far I could get with songwriting in a year"
-    ]
-   }
-  },
-  {
-   "i": 5,
-   "kind": "peak",
-   "question": "What’s something you’re trying to get better at?",
-   "a": {
-    "texts": [
-     "Probably songwriting lol I have so many random lines in my notes app that I wanna turn into actual songs",
-     "Wbu"
-    ],
-    "marks": [
-     "songwriting",
-     "turn into actual songs"
-    ]
-   },
-   "b": {
-    "texts": [
-     "Being more present. I feel like I’m always thinking about the next thing lol. What about you?"
-    ],
-    "marks": [
-     "Being more present",
-     "always thinking about the next thing"
-    ]
-   }
-  },
-  {
-   "i": 9,
+   "i": 0,
    "kind": "peak",
    "question": "What are you most looking forward to?",
    "a": {
     "texts": [
-     "Honestly opening all the Pokémon packs I got in Japan lmao",
-     "There’s gotta be an Umbreon in there somewhere right"
+     "Honestly just having time to work on music again haha, I finished my last final today!! Wbu?"
     ],
     "marks": [
-     "opening all the Pokémon packs I got in Japan"
+     "having time to work on music again"
     ]
    },
    "b": {
     "texts": [
-     "Honestly probably going home for Christmas and seeing all my high school friends again",
+     "Honestly just going home and seeing my friends 😭 this semester has been so hectic"
+    ],
+    "marks": [
+     "going home and seeing my friends"
+    ]
+   }
+  },
+  {
+   "i": 1,
+   "kind": "peak",
+   "question": "How do you feel about the work you’re doing right now?",
+   "a": {
+    "texts": [
+     "Honestly I was so stressed a couple days ago bc I had like 4-5 projects due on deans date but 2 of them got extended yesterday so I feel a lot better now lol"
+    ],
+    "marks": [
+     "so stressed a couple days ago",
+     "2 of them got extended yesterday so I feel a lot better now"
+    ]
+   },
+   "b": {
+    "texts": [
+     "Honestly I’m pretty excited about it haha. Neurips has been insanely productive and I think talking to a bunch of people I really respect and having them get excited about my research has made me a lot more confident in what I want to do for my PhD"
+    ],
+    "marks": [
+     "Neurips has been insanely productive",
+     "a lot more confident in what I want to do for my PhD"
+    ]
+   }
+  },
+  {
+   "i": 2,
+   "kind": "peak",
+   "question": "What would you do with a completely free year?",
+   "a": {
+    "texts": [
+     "Honestly I’d probably move to Nashville for a year and just write music. See if I could get an album out and play a bunch of shows",
      "Wbu?"
     ],
     "marks": [
-     "going home for Christmas and seeing all my high school friends again"
+     "move to Nashville for a year and just write music",
+     "get an album out and play a bunch of shows"
+    ]
+   },
+   "b": {
+    "texts": [
+     "Honestly I’d probably spend a few months at a time living in different countries. Long enough to actually have a life there and not just be on vacation lol. What about you?"
+    ],
+    "marks": [
+     "living in different countries",
+     "actually have a life there and not just be on vacation"
     ]
    }
   }

@@ -1,11 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Streamed, streamMs } from './streaming';
 
-// How much you change every six months: the same questions asked of you at each clock, six months apart, and a judge's
-// 0-4 score of how different each answer is from six months before, less how different two answers from the same day
-// are (so 0 is no change beyond noise). The line is the mean over questions, the wash its spread over resampled
-// questions. On first view it draws in, then zooms to each peak and low in turn: the two yous either side, the question,
-// both answers, and the phrases that changed (or, at a low, that stayed) marked. Tapping a point flies there too.
+// How much you change every two years: the same questions asked of you at each clock (Dec 2020, 2022, 2024 and now),
+// eight answers each, and a judge's 0-4 score of how different answers are from two years before, less how different
+// two answers from the same day are (so 0 is no change beyond noise). The line is the mean over questions, the wash its
+// spread over resampled questions. On first view it draws in, then zooms to each step in turn: the two yous either
+// side, the question, both answers, and the phrases that changed marked. Tapping a point flies there too.
 
 const M = { top: 26, right: 18, bottom: 60, left: 38 };
 const MONTH = 30.44 * 864e5;
@@ -17,10 +17,9 @@ const monthOf = (date) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const cx = (...c) => c.filter(Boolean).join(' ');
 const mon = (date) => MONTHS[Number(date.slice(5, 7)) - 1];
-// Six months, short: "Jun–Dec ’22", "Dec ’22–Jun ’23", "Jun ’26–now".
+// A step, short: "Dec ’20–Dec ’22", "Dec ’24–Oct ’26".
 const range = (dates, i) => {
   const [a, b] = [dates[i], dates[i + 1]];
-  if (b.version === 'now') return `${mon(a.date)} ’${a.date.slice(2, 4)}–now`;
   if (a.date.slice(0, 4) === b.date.slice(0, 4)) return `${mon(a.date)}–${mon(b.date)} ’${a.date.slice(2, 4)}`;
   return `${mon(a.date)} ’${a.date.slice(2, 4)}–${mon(b.date)} ’${b.date.slice(2, 4)}`;
 };
@@ -248,15 +247,14 @@ export default function ChangeOverTime({ data, photos }) {
     <div className={cx('chg', zoomed && 'zoomed', drawn && 'drawn', narrow && 'narrow')} ref={root}>
       <div className="chg-head">
         <div className="chg-hero">
-          <span className="chg-big">{span.toFixed(1)}</span>
-          <span className="chg-of">of 4</span>
+          <span className="chg-big">+{span.toFixed(1)}</span>
         </div>
-        <div className="chg-sub">How different your answers are now from {monthOf(dates[0].date)}.</div>
+        <div className="chg-sub">How different your answers are now from {monthOf(dates[0].date)}, beyond same-day noise.</div>
       </div>
 
-      <div className="chg-label">Change every six months, beyond same-day noise</div>
+      <div className="chg-label">Change every two years, beyond same-day noise</div>
       <div className="chg-plot" ref={box} onPointerLeave={() => setHover(null)}>
-        <svg width={width} height={base + M.bottom} role="img" aria-label={`How much your answers change every six months, ${monthOf(dates[0].date)} to now`}>
+        <svg width={width} height={base + M.bottom} role="img" aria-label={`How much your answers change every two years, ${monthOf(dates[0].date)} to now`}>
           <defs>
             <clipPath id={clip}>
               <rect x={M.left} y={0} width={Math.max(0, width - M.left - M.right)} height={base + 4} />
@@ -296,7 +294,7 @@ export default function ChangeOverTime({ data, photos }) {
               );
             })}
           </g>
-          {/* Hit areas: a column per six months, so a hover finds the nearest; a stop's opens it. */}
+          {/* Hit areas: a column per step, so a hover finds the nearest; a stop's opens it. */}
           {!zoomed &&
             series.map((s, i) => {
               const a = i === 0 ? M.left : (pts[i - 1].x + pts[i].x) / 2;
@@ -349,6 +347,7 @@ export default function ChangeOverTime({ data, photos }) {
         {faces.map((f) => {
           const fx = x(time(f.date));
           if (fx < M.left - 30 || fx > width - M.right + 30) return null;
+          const when = f.end ? monthOf(f.date) : narrow ? `’${f.date.slice(2, 4)}` : f.date.slice(0, 4);
           return (
             <div
               key={f.version}
@@ -359,17 +358,7 @@ export default function ChangeOverTime({ data, photos }) {
               <span className="chg-face">
                 <img src={`${photos}/${f.photo}.jpg`} alt="" draggable={false} />
               </span>
-              <span className="chg-year">
-                {f.end
-                  ? f.version === 'now'
-                    ? 'Now'
-                    : monthOf(f.date)
-                  : f.version === 'now'
-                    ? 'Now'
-                    : narrow
-                      ? `’${f.date.slice(2, 4)}`
-                      : f.date.slice(0, 4)}
-              </span>
+              <span className="chg-year">{when}</span>
             </div>
           );
         })}
@@ -396,13 +385,14 @@ export default function ChangeOverTime({ data, photos }) {
                 </button>
                 <button
                   type="button"
+                  className="chg-out"
                   onClick={() => {
                     setAuto(false);
                     setAt(null);
                   }}
-                  aria-label="Zoom out"
                 >
                   <ZoomOut />
+                  All years
                 </button>
               </div>
             </div>

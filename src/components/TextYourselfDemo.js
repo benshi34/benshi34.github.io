@@ -78,10 +78,10 @@ function AiMark({ size = 13 }) {
 }
 
 export const NOW = 'now';
-export const label = (v) => (v === NOW ? 'You now' : `You on December 15, ${v}`);
-export const abbr = (v) => (v === NOW ? 'You now' : `You on Dec 15, ${v}`); // on a phone's narrow toolbar
-const saidAs = (v) => (v === NOW ? 'you now' : `you from ${v}`);
-const short = (v) => (v === NOW ? 'Now' : v);
+export const label = (v) => (v === NOW ? 'You in 2026' : `You on December 15, ${v}`);
+export const abbr = (v) => (v === NOW ? 'You in 2026' : `You on Dec 15, ${v}`); // on a phone's narrow toolbar
+const saidAs = (v) => (v === NOW ? 'you in 2026' : `you from ${v}`);
+const short = (v) => (v === NOW ? '2026' : v);
 
 // A you: its photo, as the app crops it round your face (photos: the folder of them, one `<version>.jpg` a you). With
 // none, as the app draws a you with no photo: the year as it's said ('19), or a person for you now.
@@ -275,15 +275,11 @@ export function Slider({ years, version, photos, pickable = [], onPick, dotted =
           {arrow('right')}
         </div>
       </div>
-      <div className="tyw-you-label">{label(version)}</div>
     </div>
   );
 }
 
 const YEARS = ['2019', '2020', '2021', '2022', '2023', '2024', '2025', NOW];
-// When the faces only switch between a few chats, a lighter row: every other year from 2019, now, and every you with a
-// chat whatever its year.
-const sparse = (open) => YEARS.filter((v, i) => v === NOW || i % 2 === 0 || v in open);
 const who = (v) => label(v).replace(/^You/, 'you');
 
 // Where each demo was when its slide was left (which chat, how far in, what you've read), for as long as the page is
@@ -484,15 +480,32 @@ export default function TextYourselfDemo({ data, photos }) {
         </div>
 
         {byFace ? (
-          <Slider
-            years={sparse(byFace)}
-            version={replying}
-            photos={photos}
-            pickable={Object.keys(byFace)}
-            onPick={(v) => byFace[v] !== asked && ask(byFace[v])}
-            dotted={Object.keys(byFace).filter((v) => byFace[v] !== asked && !read.has(`${byFace[v]}`))}
-            names={Object.fromEntries(Object.entries(byFace).map(([v, i]) => [v, chats[i].text ?? label(v)]))}
-          />
+          // Chats between two yous: one button each, both faces on it, so what opens what is plain. Unread: a blue dot.
+          <div className="tyw-chats" role="group" aria-label="Chats">
+            {chats.map((c, i) => {
+              const from = c.textingAs ?? data.textingAs;
+              return (
+                <button
+                  key={c.id ?? i}
+                  type="button"
+                  className="tyw-chat"
+                  aria-pressed={i === asked}
+                  title={c.text}
+                  onClick={() => i !== asked && ask(i)}
+                >
+                  <span className="tyw-chat-face" aria-hidden="true">
+                    <Face version={from} size={13} photos={photos} />
+                  </span>
+                  <Glyph name="arrowRight" size={10} strokeWidth={2.4} className="tyw-chat-arrow" />
+                  <span className="tyw-chat-face" aria-hidden="true">
+                    <Face version={c.replying} size={13} photos={photos} />
+                  </span>
+                  <span className="tyw-chat-name">{c.short ?? `${short(from)} → ${short(c.replying)}`}</span>
+                  {i !== asked && !read.has(`${i}`) && <span className="tyw-chat-dot" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
         ) : (
           <Slider
             years={data.questions ? YEARS.filter((v) => threads.some((t) => t.replying === v)) : YEARS}
@@ -541,13 +554,6 @@ export default function TextYourselfDemo({ data, photos }) {
         </div>
       </div>
 
-      {byFace && (
-        <p className="tyw-hint">
-          {Object.values(byFace).some((i) => !read.has(`${i}`))
-            ? 'Tap a face with a blue dot to open its chat.'
-            : 'Tap a face to switch chats.'}
-        </p>
-      )}
       {!byFace && data.questions && threads.length > 1 && (
         <p className="tyw-hint">Each you answers in turn. Tap a face to jump to its answer.</p>
       )}

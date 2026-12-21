@@ -2,7 +2,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import { prefersReducedMotion } from './conversationPlayer';
 
 // Every chat in the Temporal User Models post types its texts out a character at a time, the way a person types:
-// uneven keys, a beat between words, a pause after a comma or a sentence, now and then a hesitation; about 68
+// uneven keys, a beat between words, a pause after a comma or a sentence, now and then a hesitation; about 110
 // characters a second. The rhythm looks random but is the same every time, so timings worked out ahead (streamMs) hold.
 const graphemes = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
 export const strokes = (text) => (graphemes ? Array.from(graphemes.segment(text), (s) => s.segment) : Array.from(text));
@@ -16,7 +16,7 @@ const rnd = (k) => {
   x ^= x >>> 16;
   return (x >>> 0) / 4294967296;
 };
-const SPEED = 0.65; // shortens every wait: 1 would be about 44 characters a second
+const SPEED = 0.4; // shortens every wait: 1 would be about 44 characters a second
 // The wait before key k of `ks` shows, in ms.
 export const pace = (ks, k) => {
   const prev = ks[k - 1];

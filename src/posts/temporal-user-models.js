@@ -20,7 +20,7 @@ export const meta = {
   affiliation: 'Stanford University',
   date: 'December 2026',
   description:
-    'Temporal user models are models of a person frozen at a point in time, so you can talk to your past selves and revisit the decisions you made.',
+    'Temporal user models are models of you frozen at a point in time, so you can talk to your past selves and revisit the decisions you made.',
 };
 
 const REFS = {
@@ -92,13 +92,12 @@ export default function TemporalUserModels() {
       <div className="post-tldr">
         <p className="post-tldr-body">
           <span className="post-tldr-label">TLDR:</span> We introduce{' '}
-          <strong>temporal user models (TUMs)</strong>: models of a person
+          <strong>temporal user models (TUMs)</strong>: models of you
           frozen at a point in time, which you can run on your Mac. They let you chat with your
-          past selves, revisit consequential past decisions, and run simulations
-          where different versions of yourself talk to each other. Because each
-          model only knows what you knew up to a given date, they also give you
-          a natural testbed for individualized event forecasting. Overall, TUMs
-          open up a new way of interacting with yourself.
+          past selves, revisit consequential past decisions, predict future
+          events about yourself, or even run simulations where different
+          versions of you talk to each other. Overall, TUMs open up a new
+          way of interacting with yourself.
         </p>
       </div>
 
@@ -116,8 +115,7 @@ export default function TemporalUserModels() {
       </p>
 
       <p>
-        An interesting thought is that a substantial amount of longitudinal data
-        exists about me too. In the fall I released a desktop app,{' '}
+        A substantial amount of longitudinal data exists about me too. In the fall I released a desktop app,{' '}
         <Link to="/blog/homecoming">Homecoming</Link>, that gathers local and cloud
         data exports throughout a lifetime of digital footprint, and assembles them
         into a single hub that humans and agents alike can search, query and build
@@ -134,7 +132,7 @@ export default function TemporalUserModels() {
       </p>
 
       <p>
-        In line with this, this project, <strong>Temporal User Models</strong>,
+        This project, <strong>Temporal User Models</strong>,
         trains timestamped user models on behavior up to a specific point in an
         individual’s life. Here are some cool things you can do with Temporal User
         Models:
@@ -250,9 +248,8 @@ export default function TemporalUserModels() {
         user model by training all of this information into its weights.
         I don’t anticipate this will always be the case, but in this work we
         explore the second architectural option, where user context is
-        provided as nonparametric information. In this regime, We train
-        time-specific LoRAs using examples from before each cutoff to
-        effectively utilize a <strong>search harness</strong> that lets it
+        provided as nonparametric information. In this regime, we train
+        models to effectively utilize a <strong>search harness</strong> that lets it
         query your Homecoming library, read the results, and decide what to
         look up next. Essentially, the goal of training is to teach the model:
       </p>
@@ -289,12 +286,11 @@ export default function TemporalUserModels() {
       <h3 id="training-and-evaluation">Training and Evaluating a Temporal User Model</h3>
 
       <p>
-        In an age where models can optimize almost anything you can score
-        (autoresearch loops are getting much better at iterating on training
-        runs, and prompts are just English, so they&apos;re relatively simple
-        to search over), the importance of defining an automatable proxy
-        objective when the real objective is hard to measure cannot be
-        overstated. Much of the iteration in this project came down to one
+        Models can now optimize almost anything you can score: autoresearch
+        loops are getting much better at iterating on training runs, and
+        prompts are just English, so they&apos;re relatively simple to search
+        over. So when the real objective is hard to measure, defining an
+        automatable proxy for it matters more than ever. Much of the iteration in this project came down to one
         question: what automated metrics can I derive from my own data that
         (1) predict how a model will actually perform on the downstream
         distribution I care about, and (2) carry over to other people and

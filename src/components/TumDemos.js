@@ -35,8 +35,8 @@ const PAST_SELVES = {
     ...moreSelves.chats.filter((c) => c.id === LEAD),
     {
       id: 'self-2019-now',
-      short: '2019 → now',
-      text: 'You from 2019 asks you now what it should be worried about',
+      short: '2019 → 2026',
+      text: 'You from 2019 asks you in 2026 what it should be worried about',
       textingAs: pastSelves.textingAs,
       replying: pastSelves.replying,
       topic: pastSelves.topic,
