@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Streamed, streamMs } from './streaming';
 
-// The two kinds of decision from the paragraph above it, played side by side. Type A: a few principal components,
-// found in a couple of records (the couch chat from the training pipeline). Type B: a long tail, an old friend's dinner
+// The two kinds of decision from the paragraph above it, played side by side. Light context: a few principal components,
+// found in a couple of records (the couch chat from the training pipeline). Heavy context: a long tail, an old friend's dinner
 // invite that takes years of the relationship to call. Every message, record and lean here is made up.
 
 const A = {
-  name: 'Type A',
+  name: 'Light context',
   sub: 'a few principal components',
   who: 'Sam',
   msg: 'could you help me move a couch after the potluck? it’s heavy lol',
@@ -18,7 +18,7 @@ const A = {
 };
 
 const B = {
-  name: 'Type B',
+  name: 'Heavy context',
   sub: 'a long tail',
   who: 'Jordan',
   msg: 'hey!! I’m passing through town next weekend, dinner?',
@@ -48,7 +48,7 @@ const ROWS = [0.25, 0.5, 0.75];
 // The whole library, as faint dots from 2019 to now.
 const LIBRARY = Array.from({ length: 84 }, (_, i) => ({ x: 0.01 + 0.98 * rnd(i), y: ROWS[i % 3] }));
 
-// What each side reads, in order. Type B reads three more records between each of the ones it names.
+// What each side reads, in order. Heavy context reads three more records between each of the ones it names.
 const A_STEPS = A.reads.map((r, i) => ({ ...r, y: 0.5, named: i }));
 const B_STEPS = B.reads.flatMap((r, i) => {
   const step = { ...r, y: 0.5, named: i };

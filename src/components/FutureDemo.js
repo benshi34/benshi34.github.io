@@ -6,9 +6,8 @@ import { useStepStream, strokes } from './streaming';
 // Each you forecasts its own life a year on; the you a year later says how things are; a judge says whether the two line
 // up. You now forecasts too, and that one is left open: the future that hasn't happened yet. Drawn in Text Yourself's
 // window, as the other demos are: you now texts the questions on the right; the yous answer on the left. It plays the
-// way the Self-reflection demo does, each you in turn, and a face on the row opens its forecast, complete. Each face
-// carries its verdict for the question picked, so the row reads as a track record. Each text types itself out a word at
-// a time (streaming.js).
+// way the Self-reflection demo does, each you in turn, and a face on the row opens its forecast, complete. Each text
+// types itself out a word at a time (streaming.js).
 
 const VERDICTS = {
   right: { text: 'Lined up', glyph: <path d="M5 12.5l4.5 4.5L19 7.5" /> },
@@ -181,12 +180,6 @@ export default function FutureDemo({ data, photos }) {
       <Face version={NOW} size={15} photos={photos} />
     </span>
   );
-  const badges = Object.fromEntries(
-    rows.map((x) => {
-      const v = x.later ? x.verdict : 'open';
-      return [x.version, <span key="b" className={`fut-badge ${v}`} aria-hidden="true"><Mark verdict={v} size={9} /></span>];
-    })
-  );
   const graded = rows.filter((x) => x.later);
   const count = (v) => graded.filter((x) => x.verdict === v).length;
   const tally = [
@@ -237,15 +230,7 @@ export default function FutureDemo({ data, photos }) {
           pickable={rows.map((x) => x.version)}
           onPick={open}
           lead="Predicting"
-          badges={badges}
-          names={Object.fromEntries(
-            rows.map((x) => [
-              x.version,
-              x.later
-                ? `${label(x.version)}’s forecast: ${VERDICTS[x.verdict].text.toLowerCase()}`
-                : `${label(x.version)}’s forecast: not known yet`,
-            ])
-          )}
+          names={Object.fromEntries(rows.map((x) => [x.version, `${label(x.version)}’s forecast`]))}
         />
 
         <div className="tyw-scroll" ref={thread}>

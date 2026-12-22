@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import TumArchitecture from '../components/TumArchitecture';
+import Formula from '../components/TumFormula';
+import TumModelFlow from '../components/TumModelFlow';
 import TumBaselines from '../components/TumBaselines';
 import TumDemos from '../components/TumDemos';
 import TumDecisionTypes from '../components/TumDecisionTypes';
@@ -11,7 +12,6 @@ import TumMiniSamples from '../components/TumMiniSamples';
 import Video from '../components/Video';
 import hillClimb from '../data/tum-hill-climb.json';
 import miniSamples from '../data/tum-mini-samples.json';
-import formulas from '../data/tum-math.json';
 
 export const meta = {
   slug: 'temporal-user-models',
@@ -20,7 +20,7 @@ export const meta = {
   affiliation: 'Stanford University',
   date: 'December 2026',
   description:
-    'Temporal user models are models of you frozen at a point in time, so you can talk to your past selves and revisit the decisions you made.',
+    'Temporal user models are models of your behavior frozen at a point in time, so you can talk to your past selves and revisit the decisions you made.',
 };
 
 const REFS = {
@@ -41,28 +41,6 @@ function Ref({ href, children }) {
     <a href={href} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
-  );
-}
-
-// Computer Modern outlines keep the same spacing offline. Keep the underlying
-// MathML available for assistive technology and copying.
-function Formula({ name, label, children }) {
-  const { width, path } = formulas[name];
-  return (
-    <span className="tum-math">
-      <span className="visually-hidden">
-        <math aria-label={label}>{children}</math>
-      </span>
-      <svg
-        aria-hidden="true"
-        width={`${width / 100}em`}
-        height="1.1em"
-        viewBox={`0 -80 ${width} 110`}
-        fill="currentColor"
-      >
-        <path d={path} />
-      </svg>
-    </span>
   );
 }
 
@@ -92,8 +70,8 @@ export default function TemporalUserModels() {
       <div className="post-tldr">
         <p className="post-tldr-body">
           <span className="post-tldr-label">TLDR:</span> We introduce{' '}
-          <strong>temporal user models (TUMs)</strong>: models of you
-          frozen at a point in time, which you can run on your Mac. They let you chat with your
+          <strong>temporal user models (TUMs)</strong>: models of your
+          behavior frozen at a point in time, which you can run on your Mac. They let you chat with your
           past selves, revisit consequential past decisions, predict future
           events about yourself, or even run simulations where different
           versions of you talk to each other. Overall, TUMs open up a new
@@ -267,7 +245,7 @@ export default function TemporalUserModels() {
         </li>
       </ol>
 
-      <TumArchitecture />
+      <TumModelFlow />
 
       <p>
         The above image illustrates our harness setup. Homecoming stores
@@ -334,7 +312,7 @@ export default function TemporalUserModels() {
       <TumDecisionTypes />
 
       <p>
-        A weird scenario is that that type B datapoints ends up being quite the
+        A weird scenario is that that heavy context datapoints ends up being quite the
         minority: I don&apos;t actually make decisions that draw on very deep
         history that commonly, which makes training for this behavior
         incredibly difficult. I&apos;m guessing this is the case for most
@@ -403,7 +381,7 @@ export default function TemporalUserModels() {
       </p>
 
       <p>
-        Homecoming is great because enables decentralized evaluation research
+        Homecoming is great because it enables decentralized evaluation research
         at its core: every participant&apos;s library is built on
         their own Mac, in the same format, and nothing in it is uploaded. The
         next step is letting an experiment travel to the data instead of the
@@ -452,6 +430,19 @@ export default function TemporalUserModels() {
         potential faster, but also formulate those ambitions in the first
         place, so we don’t lose our basic human agency to superintelligent
         systems that seem like they can do anything.
+      </p>
+
+      <p>
+        User models like these matter for the agents that act for us, too. The
+        agent of the future won’t just book your flights; it might manage your
+        finances, your diet, even your pursuit of knowledge, and to do that
+        well it has to know you the way a great personal assistant does after
+        years on the job.
+        What if everyone could train a model of their own lifetime? It’s easy now to set this up on your own computer, so the model
+        is built from data you control, in whatever way you like. And once many
+        people have their own, we could train across them without anyone’s
+        data leaving their Mac, for much better personalization built on data people own instead of data
+        companies collect.
       </p>
 
       <p>

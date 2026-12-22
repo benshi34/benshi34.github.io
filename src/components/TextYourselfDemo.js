@@ -157,8 +157,8 @@ export function Bubble({ who, tail, face, made, children }) {
 // The faces at the top: which you replies. Drawn oldest first, now at the right. The yous with a thread here can be
 // clicked to open it (pickable), as in the app. `dotted`: the faces with a chat of their own other than this one, each
 // marked with a blue dot; `names`: what each pickable face opens, for its label. The Future demo (FutureDemo.js) also
-// passes `lead`, the word before the faces, and `badges`, a mark drawn where a face's dot would be.
-export function Slider({ years, version, photos, pickable = [], onPick, dotted = [], names = {}, lead = 'Replying', badges = {} }) {
+// passes `lead`, the word before the faces.
+export function Slider({ years, version, photos, pickable = [], onPick, dotted = [], names = {}, lead = 'Replying' }) {
   const scroll = useRef(null);
   const moved = useRef(false);
   // A dotted face scrolled out of view, at either edge: an arrow there opens it.
@@ -263,7 +263,6 @@ export function Slider({ years, version, photos, pickable = [], onPick, dotted =
                         <Face version={v} photos={photos} />
                       </span>
                       {dotted.includes(v) && <span className="tyw-dot" aria-hidden="true" />}
-                      {badges[v]}
                       <span className="tyw-year">{short(v)}</span>
                     </Stop>
                   );
