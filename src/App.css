@@ -9363,7 +9363,7 @@ button.tyw-stop:not(.on):hover .tyw-face img {
 }
 
 /* The Homecoming download page */
-.hc-hero {
+.homecoming-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9371,12 +9371,12 @@ button.tyw-stop:not(.on):hover .tyw-face img {
   text-align: center;
 }
 
-.hc-icon {
+.homecoming-icon {
   width: 112px;
   height: 112px;
 }
 
-.hc-title {
+.homecoming-title {
   margin: 0.4rem 0 0;
   font-size: 2.2rem;
   font-weight: 600;
@@ -9384,7 +9384,7 @@ button.tyw-stop:not(.on):hover .tyw-face img {
   line-height: 1.2;
 }
 
-.hc-tagline {
+.homecoming-tagline {
   max-width: 30rem;
   margin: 0.6rem 0 1.5rem;
   color: #666666;
@@ -9392,7 +9392,7 @@ button.tyw-stop:not(.on):hover .tyw-face img {
   text-wrap: balance;
 }
 
-.hc-button {
+.homecoming-button {
   padding: 0.7rem 1.6rem;
   border-radius: 999px;
   background-color: #0066cc;
@@ -9401,23 +9401,23 @@ button.tyw-stop:not(.on):hover .tyw-face img {
   transition: background-color 0.2s ease;
 }
 
-.hc-button:hover {
+.homecoming-button:hover {
   background-color: #0055aa;
   text-decoration: none;
 }
 
-.hc-button:focus-visible {
+.homecoming-button:focus-visible {
   outline: 2px solid #0066cc;
   outline-offset: 3px;
 }
 
-.hc-needs {
+.homecoming-needs {
   margin: 0.8rem 0 0;
   color: #767676;
   font-size: 0.85rem;
 }
 
-.hc-links {
+.homecoming-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

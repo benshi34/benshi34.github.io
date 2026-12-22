@@ -17,21 +17,21 @@ function Homecoming() {
     <main className="content">
       <Link to="/" className="back-link">← Back home</Link>
 
-      <header className="hc-hero">
-        <img className="hc-icon" src={`${publicUrl}/images/homecoming/icon.svg`} alt="" />
-        <h1 className="hc-title">Homecoming</h1>
-        <p className="hc-tagline">
+      <header className="homecoming-hero">
+        <img className="homecoming-icon" src={`${publicUrl}/images/homecoming/icon.svg`} alt="" />
+        <h1 className="homecoming-title">Homecoming</h1>
+        <p className="homecoming-tagline">
           An open-source Mac app that gathers your entire digital footprint into
           one place, so you can explore it or train on it.
         </p>
         {download.url ? (
-          <a className="hc-button" href={download.url}>Download for Mac</a>
+          <a className="homecoming-button" href={download.url}>Download for Mac</a>
         ) : (
-          <a className="hc-button" href={`${REPO}#install`} target="_blank" rel="noopener noreferrer">
+          <a className="homecoming-button" href={`${REPO}#install`} target="_blank" rel="noopener noreferrer">
             Install from GitHub
           </a>
         )}
-        <p className="hc-needs">For Macs with Apple silicon (M1 or later)</p>
+        <p className="homecoming-needs">For Macs with Apple silicon (M1 or later)</p>
       </header>
 
       <Figure
@@ -60,7 +60,7 @@ function Homecoming() {
         </section>
       )}
 
-      <nav className="hc-links" aria-label="More about Homecoming">
+      <nav className="homecoming-links" aria-label="More about Homecoming">
         <Link to="/blog/homecoming">About Homecoming</Link>
         <Link to="/blog/temporal-user-models">Temporal User Models</Link>
         <a href={REPO} target="_blank" rel="noopener noreferrer">Code@GitHub</a>
