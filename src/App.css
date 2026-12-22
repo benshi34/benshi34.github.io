@@ -9361,3 +9361,67 @@ button.tyw-stop:not(.on):hover .tyw-face img {
     transition: none;
   }
 }
+
+/* The Homecoming download page */
+.hc-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem 0 2.5rem;
+  text-align: center;
+}
+
+.hc-icon {
+  width: 112px;
+  height: 112px;
+}
+
+.hc-title {
+  margin: 0.4rem 0 0;
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hc-tagline {
+  max-width: 30rem;
+  margin: 0.6rem 0 1.5rem;
+  color: #666666;
+  font-size: 1.05rem;
+  text-wrap: balance;
+}
+
+.hc-button {
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  background-color: #0066cc;
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.hc-button:hover {
+  background-color: #0055aa;
+  text-decoration: none;
+}
+
+.hc-button:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 3px;
+}
+
+.hc-needs {
+  margin: 0.8rem 0 0;
+  color: #767676;
+  font-size: 0.85rem;
+}
+
+.hc-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+}

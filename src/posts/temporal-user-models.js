@@ -28,7 +28,6 @@ const REFS = {
   timePortal: 'https://epochal.com/blog/introducing-time-portal',
   talkie: 'https://talkie-lm.com/',
   homecoming: 'https://github.com/benshi34/homecoming',
-  homecomingInstall: 'https://github.com/benshi34/homecoming#install',
   fedEvalGoogle: 'https://arxiv.org/abs/1910.10252',
   fedEvalApple: 'https://arxiv.org/abs/2102.08503',
   impersona: 'https://arxiv.org/abs/2504.04332',
@@ -121,7 +120,7 @@ export default function TemporalUserModels() {
       <p>
         There are probably lots of use cases I haven’t thought about. Excited
         to see where people take this! You can try out TUMs through the{' '}
-        <Ref href={REFS.homecomingInstall}>Homecoming Mac app</Ref> or
+        <Link to="/homecoming">Homecoming Mac app</Link> or
         through <Ref href={REFS.homecoming}>the codebase</Ref>. If you are
         working on similar things or want help setting it up for
         yourself, I am more than happy to hop on a call; pls reach out to me
@@ -448,7 +447,7 @@ export default function TemporalUserModels() {
       <p>
         Please try out temporal user models if this sounds interesting to
         you! Once again, you can do so by{' '}
-        <Ref href={REFS.homecomingInstall}>installing the homecoming app</Ref>,
+        <Link to="/homecoming">installing the homecoming app</Link>,
         or you can mod the codebase directly at{' '}
         <Ref href={REFS.homecoming}>this link</Ref>.
       </p>
